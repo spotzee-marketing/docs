@@ -58,7 +58,7 @@ Two separate gates apply to Extended API traffic.
 
 **Edge rate limit.** Spotzee's edge network enforces a per-source-IP cap of 4,000 requests per 10 seconds across `apix.spotzee.com/api/*`, with a 10-second block when exceeded. Over-limit traffic receives `429 Too Many Requests` with the canonical error envelope. The cap counts every request, authenticated or not.
 
-**Credit-based quota.** Metered endpoints require available credits, and the cost varies by route. Check your balance in the Spotzee app before high-volume runs; the generated Extended API reference does not expose a public Quota endpoint.
+**Usage balance.** The usage balance must cover the cost of each metered request. The price varies by route. Check your balance in the Spotzee app before high-volume runs. The generated Extended API reference does not expose a public Quota endpoint.
 
 Per-API-key sliding-window rate limits and a doubled budget for MCP traffic are rolling out alongside the Main API hardening rollout. The Extended API does not honour those today.
 

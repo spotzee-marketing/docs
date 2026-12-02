@@ -38,7 +38,7 @@ The Extended API uses a structured error envelope served as `application/problem
 |---|---|---|
 | `400 Bad Request` | Invalid input | Malformed email, invalid domain, bad payload, unsupported `Spotzee-Version` |
 | `401 Unauthorized` | Missing or invalid token | No `Authorization` header, expired key |
-| `402 Payment Required` | Credit quota exhausted | Insufficient balance for a metered operation |
+| `402 Payment Required` | Usage balance too low | Insufficient balance for a metered operation |
 | `403 Forbidden` | Authenticated but not allowed | Key scope insufficient |
 | `404 Not Found` | Resource or record not present | Domain has no DNS record of the requested type |
 | `429 Too Many Requests` | Rate limited | Honour `Retry-After` before retrying |
@@ -55,16 +55,16 @@ The full code catalogue is shared with the Main API:
 | `permission_denied` | Credential lacks scope or role. |
 | `parameter_missing` / `parameter_invalid_format` | Field absent or malformed (e.g. invalid email, bad domain). |
 | `validation_failed` | One or more `errors[]` entries present. |
-| `quota_exceeded` | Credit-metered operation; insufficient balance. |
+| `quota_exceeded` | The usage balance is too low for this operation. |
 | `rate_limited` | Token bucket exhausted; check `Retry-After`. |
 | `version_unsupported` / `version_required` | `Spotzee-Version` header value not a known release. |
 | `internal_error` | Unexpected platform error or an unavailable validation service. Quote `request_id` in support tickets. |
 
 ## Quota errors
 
-Metered operations return `402` when available credits do not cover the operation. Check your balance in the Spotzee app before high-volume runs. The generated Extended API reference does not expose a public Quota endpoint.
+Metered operations return `402` when the usage balance cannot cover the cost. Check your balance in the Spotzee app before high-volume runs. The generated Extended API reference does not expose a public Quota endpoint.
 
 ## Retry guidance
 
 - **Reads and lookups**: use bounded retries with backoff on `5xx` and `429`, honouring `Retry-After` when present. Many lookup endpoints use `POST`.
-- **Metered or sending operations**: inspect the endpoint's effects before retrying. Check idempotency availability and limits; resolve input and credit errors first. The SMS group validates phone numbers and does not expose a message-dispatch endpoint.
+- **Metered or sending operations**: inspect the endpoint's effects before retrying. Check idempotency availability and limits. Resolve input and usage balance errors before retrying. The SMS group validates phone numbers and does not expose a message-dispatch endpoint.
