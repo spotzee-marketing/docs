@@ -60,7 +60,9 @@ A backend call that:
     }
     ```
 
-    On success the response is `{ "success": true }` and the send is enqueued for the standard delivery lifecycle.
+    For an email campaign, the response includes `success: true` and a UUID in `reference_id`. The reference identifies the accepted send. Replaying the same email trigger with the same idempotency key returns the same reference. Each distinct accepted send has its own reference.
+
+    For other channels, the response is `{ "success": true }`. In every channel, success confirms acceptance for processing.
   </Step>
   <Step title="Track delivery downstream">
     Once enqueued, a campaign send progresses through the standard delivery lifecycle. Watch progress on the campaign detail page in the Spotzee app, where message outcomes and engagement counts update after processing. Enterprise high-deliverability projects can also forward enabled delivery events from **Settings** → **Webhook Endpoints**.
