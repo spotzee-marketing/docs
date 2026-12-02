@@ -1,10 +1,10 @@
 ---
-title: "Billing and credits"
-description: "Manage an existing account's subscription, user limit, invoices and platform credits, including manual and automatic top-ups."
-keywords: ["billing", "subscription", "credits", "top-up", "tiers", "users"]
+title: "Billing and usage"
+description: "Compare Spotzee plans, check your contact cap, manage your subscription and top up your usage balance."
+keywords: ["billing", "subscription", "included usage", "top-up", "plans", "contact caps"]
 ---
 
-This guide covers billing for existing Spotzee accounts. Check **Billing** for your subscription, user limit and monthly cost. Platform credits cover usage-based work.
+Open **Billing** to check your plan, contact cap and usage balance.
 
 <Info>
 The **Billing** page is gated to organisation `admin` and `owner` roles. Members can't see it.
@@ -12,18 +12,19 @@ The **Billing** page is gated to organisation `admin` and `owner` roles. Members
 
 ## How billing works
 
-Two things to know up front:
+Your subscription covers the organisation. Every non-archived profile counts towards the shared cap across projects, including anonymous profiles.
 
-- **Billing is at the organisation level**, not per project. Your user count totals across every project in your organisation.
-- **Users** are the people you message: customers, subscribers, app users.
+## Subscription plans {#subscription-tiers}
 
-For existing accounts on user-based plans, your monthly subscription scales with your user tier. Platform credits are a separate top-up balance you draw on for usage-based features.
+| Plan | Monthly price (USD) | Included monthly usage (USD) | Contacts per organisation | Projects |
+|---|---:|---:|---:|---|
+| Lite | \$29 | \$30 | 10,000 | One |
+| Business | \$79 | \$100 | 1,000,000 | Unlimited |
+| Agency | \$279 | \$350 | 10,000,000 | Unlimited |
 
-## Subscription tiers
+Choose Business or Agency if your organisation already has more than one project.
 
-The **Billing** page shows your account's plan, user limit and cost. For current pricing, [contact us](https://spotzee.com/contact/).
-
-For existing accounts on user-based plans, the slider shows the matching tier and monthly cost for a selected user count. Self-service checkout runs up to **25,000 users**. Above that, the slider switches to **Let's talk**.
+If you're on a contact tier, **Billing** shows your tier and monthly cost. For a new contact-tier subscription above **25,000 contacts**, choose **Let's talk**.
 
 ## Manage your subscription
 
@@ -32,17 +33,16 @@ The **Billing** page in the organisation menu is the single place to view, chang
 <Tabs>
 <Tab title="View your plan">
 
-The status card at the top shows:
+For Lite, Business and Agency, the plan cards show your current plan and monthly price. Your contact count and cap appear above the cards.
 
-- Current tier.
-- Current user count vs limit (for example, `150 / 250 users`).
-- Monthly cost on paid tiers.
-- A progress bar of usage against the limit.
+On a contact tier, the status card shows your tier, contact count and limit. It uses a progress bar and shows the monthly cost for a paid tier.
 
 </Tab>
 <Tab title="Upgrade">
 
-When you're approaching your limit or want headroom:
+On Lite, Business or Agency, open **Billing** in the app and choose **Upgrade to Business** or **Upgrade to Agency** on an available higher plan. Review the amount due and confirm the upgrade. After payment, your contact cap increases and the difference between the two plans' included allowances is added to this month's included usage.
+
+For a contact-tier upgrade, choose a higher limit:
 
 <Steps>
 <Step title="Open Billing">
@@ -50,39 +50,38 @@ From the organisation menu, open **Billing**.
 </Step>
 
 <Step title="Pick a new user limit">
-Use the slider to choose your new limit. The page shows the matching tier and monthly cost.
+Use the tier selector to pick a higher contact limit. The page shows the matching tier and its monthly cost where available.
 </Step>
 
-<Step title="Check out">
-Choose **Upgrade now** or **Change plan**, depending on your current plan. Complete payment and confirm the new limit on the Billing page.
+<Step title="Confirm the upgrade">
+Choose **Change plan** on an eligible paid subscription, then review and confirm the upgrade in the app. When starting a paid subscription, choose **Upgrade now** and complete checkout. Check your new limit in **Billing** after payment.
 </Step>
 </Steps>
 
 </Tab>
 <Tab title="Update payment or invoices">
 
-Choose **Manage billing** on the Billing page. You'll be taken to the billing portal where you can:
+Choose **Manage subscription** on the Billing page to open the billing portal. From there you can:
 
 - Update your card.
 - Download past invoices and receipts.
-- Adjust subscription details.
 
 </Tab>
 <Tab title="Downgrade">
 
-The plan selector on the Billing page supports increases to your user limit. For other subscription changes, choose **Manage billing** to review the available options.
+In-app plan changes support upgrades. Contact support about moving to a lower plan or contact tier.
 
 </Tab>
 <Tab title="Cancel">
 
-Choose **Manage billing** to open the billing portal and review its available cancellation options. The portal shows when a cancellation takes effect. Contact support if you need to confirm access to your data after cancellation.
+Choose **Manage subscription** to open the billing portal and review its cancellation options. The portal shows when cancellation takes effect. Contact support if you need to confirm access to your data after cancellation.
 
 </Tab>
 </Tabs>
 
 ## User limit alerts
 
-The Billing page surfaces three alert states based on your usage progress bar.
+On a contact tier, the Billing progress bar shows how close you are to the tier limit.
 
 | Usage | What you see |
 |---|---|
@@ -90,40 +89,23 @@ The Billing page surfaces three alert states based on your usage progress bar.
 | 90–99% | Amber warning: approaching your user limit. |
 | 100% and above | Red warning: user limit reached. |
 
-When capacity enforcement is enabled for your organisation, new users cannot be added at the limit. The Billing page shows a warning and an upgrade path.
+Lite, Business and Agency stop accepting new profiles when the organisation reaches its contact cap. Open **Billing** to see your upgrade options. Existing contact tiers follow their organisation's capacity settings.
 
 ### Payment failures and the grace period
 
-If a card payment fails:
+If a renewal payment fails, you have seven days to resolve it. The plan's contact cap still applies. If payment stays overdue after the grace period, access to product actions is restricted until you resolve the payment.
 
-- A 7-day grace period begins.
-- A red banner appears on the Billing page.
-- You'll receive an email about the failed payment.
-- Your account functions normally during the grace window.
+## Included usage and top-ups {#platform-credits}
 
-If payment isn't resolved within 7 days, your user limit drops to 0 and feature access is restricted until you fix the payment in the billing portal.
+Your first paid invoice adds your plan's included usage. Spotzee spends included usage first, then draws any remainder from your top-up balance. Unused included usage expires at renewal and the new month's allowance replaces it. Your top-up balance carries forward while you stay subscribed.
 
-## Platform credits
+The **Usage balance** card shows **Included usage left** and **Top-up balance** separately for paid plan organisations. For existing contact tiers, the card shows total purchased and consumed amounts. An amber warning appears when your balance falls below **\$10**.
 
-Credits are a pay-as-you-go monetary balance that supplements your subscription. They cover:
-
-- Additional messaging capacity beyond your subscription.
-- Per-use operations on certain Extended API utilities (for example, blacklist-monitoring checks, deliverability lookups).
-- Usage-based work billed per call.
-
-The **Credit Balance** card on the Billing page shows:
-
-- Your current balance (for example, `$250.00`).
-- Total **Purchased**.
-- Total **Consumed**.
-
-When the balance drops below **\$10**, the card turns amber as a low-balance warning.
-
-## Top up credits manually
+## Top up manually {#top-up-credits-manually}
 
 <Steps>
-<Step title="Open the Credit Balance card">
-On the Billing page, scroll to the **Credit Balance** section.
+<Step title="Open the usage balance card">
+On the Billing page, scroll to **Usage balance**.
 </Step>
 
 <Step title="Pick a top-up amount">
@@ -131,12 +113,12 @@ Choose from the dropdown: **\$20**, **\$50**, **\$100**, **\$500**, **\$1,000**,
 </Step>
 
 <Step title="Top up">
-Choose **Top up now**, complete payment, and your balance updates immediately. The transaction lands in your credit history.
+Choose **Top up now** and complete payment. Your balance updates and the transaction appears in your usage history.
 </Step>
 </Steps>
 
 <Note>
-Top-ups use the same payment method as your subscription. To change cards, update them in the billing portal first, then return to top up.
+Choose a payment method at checkout. To change the card for your subscription, use the billing portal.
 </Note>
 
 ## Configure auto top-up
@@ -145,7 +127,7 @@ Auto top-up keeps your balance topped up automatically when it drops below a thr
 
 <Steps>
 <Step title="Open auto top-up configuration">
-On the Billing page, choose **Configure** in the Credit Balance section.
+On the Billing page, choose **Configure** in the **Usage balance** section.
 </Step>
 
 <Step title="Enable and set values">
@@ -171,9 +153,9 @@ Save. The Billing page now shows auto top-up as **Active**, with the threshold, 
 
 With these settings, a balance of \$95 triggers a \$500 top-up that lifts it to \$595.
 
-### Credit history
+### Usage history {#credit-history}
 
-The credit history view on the Billing page lists every transaction with timestamps, amounts, and the balance before and after. Auto top-ups appear with an **Auto top-up** label so you can tell them apart from manual purchases and usage deductions.
+Usage history lists each transaction with its timestamp, amount and the balance before and after. The **Auto top-up** label identifies automatic additions.
 
 ## Next steps
 

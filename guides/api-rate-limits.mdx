@@ -1,6 +1,6 @@
 ---
 title: "Rate limits"
-description: "Per-IP and event list rate limits for the Spotzee API, the 429 response, and retry guidance."
+description: "Per-IP, event list and publishable-key ingest limits for the Spotzee API, with 429 response and retry guidance."
 keywords: ["rate limits", "throttling", "429", "retry-after", "backoff"]
 ---
 
@@ -9,9 +9,15 @@ The Spotzee API enforces per-source-IP rate limits at the edge today. Two rules 
 | Rule | Surface | Limit | Action | Block duration |
 |---|---|---|---|---|
 | Client API limit | `/api/client/*` | 8,000 requests per minute per IP | Block (HTTP 429) | 120 seconds |
-| General API limit | `/api/*` (covers `/api/client/*`, `/api/admin/*`, `/api/ext/*`) | 4,000 requests per 10 seconds per IP | Block (HTTP 429) | 10 seconds |
+| General API limit | `/api/*` | 4,000 requests per 10 seconds per IP | Block (HTTP 429) | 10 seconds |
 
 Requests to `/api/client/*` count towards both limits. Either rule can block an IP, depending on its traffic. Both rules count matching requests from each source IP, authenticated or not.
+
+## Publishable-key ingest
+
+Publishable keys share a limit of about 3,500 distinct identities per project in each 60-second window. The limit applies to `POST /api/client/events`, `POST /api/client/identify` and `POST /api/client/segment`. Spotzee uses the external ID when supplied and the anonymous ID otherwise. Repeated IDs in the same window count once. On `/api/client/segment`, only identify and track items count.
+
+When a request would exceed the limit, Spotzee returns HTTP `429` with code `rate_limited` and `Retry-After` in seconds. Spotzee rejects the entire batch and leaves the identity count unchanged. Wait for the interval in `Retry-After` before resending. Secret keys are exempt from this identity limit.
 
 ## Event list reads
 
@@ -76,7 +82,7 @@ async function readApi(path, token) {
 
 ## Quota-metered endpoints
 
-The Extended API meters certain operations separately from request rate limits. Insufficient credits can return `402` even when request capacity remains available. Check your balance in the Spotzee app before high-volume runs; no public Quota endpoint appears in the generated Extended API reference.
+The Extended API meters certain operations separately from request rate limits. An insufficient usage balance can return `402` even when request capacity remains available. Check your balance in the Spotzee app before high-volume runs. The generated Extended API reference has no public quota endpoint.
 
 ## Rolling out
 

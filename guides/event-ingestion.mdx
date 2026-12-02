@@ -88,6 +88,10 @@ A backend service that:
   </Step>
 </Steps>
 
+## Publishable-key ingest
+
+If you're sending events from a browser or mobile app, publishable keys share a limit of about 3,500 distinct identities per project per 60-second window. HTTP `429` with code `rate_limited` means Spotzee rejected the batch. Wait the number of seconds in `Retry-After` before resending it. If your client can't read the header, wait 60 seconds before retrying. Secret keys are exempt from this identity limit. See [publishable-key ingest limits](/guides/api-rate-limits#publishable-key-ingest).
+
 ## Pitfalls to avoid
 
 <Warning>
