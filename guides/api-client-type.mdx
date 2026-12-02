@@ -4,7 +4,7 @@ description: "Identify SDK, CLI and MCP requests with x-spotzee-client-type."
 keywords: ["x-spotzee-client-type", "client type", "mcp", "mobile", "sdk", "cli", "rate limits", "telemetry"]
 ---
 
-The optional `x-spotzee-client-type` header identifies your client. The Main API uses `mcp` when applying the MCP rate-limit multiplier where per-key enforcement is available. The header does not bypass authentication, credit limits or per-IP limits.
+The optional `x-spotzee-client-type` header identifies your client. The Main API uses `mcp` when applying the MCP rate-limit multiplier where per-key enforcement is available. The header does not bypass authentication, usage balance requirements or per-IP limits.
 
 ```http
 x-spotzee-client-type: mcp

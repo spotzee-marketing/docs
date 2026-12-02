@@ -44,7 +44,7 @@
               "guides/concepts",
               "guides/setup-project",
               "guides/invite-teammates",
-              "guides/billing-and-credits",
+              "guides/billing-and-usage",
               "guides/switch-organisations"
             ]
           },
@@ -712,6 +712,10 @@
     "default": "system"
   },
   "redirects": [
+    {
+      "source": "/guides/billing-and-credits",
+      "destination": "/guides/billing-and-usage"
+    },
     {
       "source": "/api-reference",
       "destination": "/main-api/introduction"
