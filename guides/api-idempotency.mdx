@@ -52,7 +52,7 @@ Content-Type: application/json
 |---|---|
 | Same key, same body | Original response is returned. The `Idempotent-Replayed: true` response header confirms it's a replay. |
 | Same key, different body | `409 idempotency_key_mismatch`. Keys are tied to the exact request body. Use a fresh key for distinct requests. |
-| Same key, accepted email campaign trigger | `200` with `{"success":true}` and `Idempotent-Replayed: true`, including while delivery processing continues. This confirms the original acceptance, not delivery. |
+| Same key and body, accepted email campaign trigger | `200` with `success: true`, the original `reference_id` and `Idempotent-Replayed: true`. This confirms the original acceptance, including while delivery processing continues. |
 | Same key, in-flight (other Main API endpoints with enforcement) | `409 idempotency_in_progress` with `Retry-After`. The original request is still running; retry shortly. |
 | Same key, in-flight (Extended API) | The duplicate runs and is cached on completion. There is no in-flight 409 on this surface. Successive replays after the first response lands return the cached copy. |
 
