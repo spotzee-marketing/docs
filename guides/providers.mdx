@@ -69,6 +69,26 @@ Outbound HTTP callbacks don't need a third-party provider. Spotzee delivers them
   </Step>
 </Steps>
 
+## Change a campaign's provider
+
+A campaign keeps the provider it was created with until you change it. You can change it on a trigger campaign at any time, and on a blast campaign while it is a draft or after it has been aborted.
+
+<Steps>
+  <Step title="Open the campaign">
+    Go to **Campaigns** and open the campaign. The **Channel** card on the **Details** tab shows its provider and subscription group.
+  </Step>
+  <Step title="Open Sending setup">
+    Click **Edit** on the **Channel** card. You can also click **Edit details**, go to **Review**, and click the edit icon on the **Provider** row. Both open **Sending setup** on the **Channel** step.
+  </Step>
+  <Step title="Pick the provider">
+    Choose a provider from **Provider**. Spotzee saves it, and sends that start after the change go through the new provider.
+  </Step>
+</Steps>
+
+<Warning>
+  When a campaign's provider has been archived, Spotzee labels it **(archived)** and shows a warning under **Provider**. Sends from that campaign fail until you pick a live provider. Spotzee keeps the archived provider selected until you choose another one.
+</Warning>
+
 ## Rotate credentials
 
 <Steps>
