@@ -7,6 +7,17 @@ rss: true
 
 The Spotzee API uses date-based versions. Pin a version with the `Spotzee-Version` request header. See [API versioning](/guides/api-versioning) for the full pinning model.
 
+<Update label="13 December 2026" tags={["Improvements", "Bug fixes"]} rss={{ title: "See and change a campaign's provider in campaign setup" }}>
+  ## Improvements
+
+The **Review** step in campaign setup lists the provider and subscription group, each with an edit icon that opens **Sending setup**. The **Edit** button on a campaign's **Channel** card opens the same panel. See [Change a campaign's provider](/guides/providers#change-a-campaign%E2%80%99s-provider) for the steps.
+
+  ## Bug fixes
+
+Opening **Sending setup** on a campaign whose provider has been archived keeps that provider selected. Spotzee labels it **(archived)** and warns that sends from the campaign fail until you pick a live provider.
+
+</Update>
+
 <Update id="billing-and-usage-wording" label="2 December 2026" tags={["Improvements"]} rss={{ title: "Consistent usage wording in billing" }}>
   ## Improvements
 
