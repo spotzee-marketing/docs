@@ -7,6 +7,17 @@ rss: true
 
 The Spotzee API uses date-based versions. Pin a version with the `Spotzee-Version` request header. See [API versioning](/guides/api-versioning) for the full pinning model.
 
+<Update id="hard-and-soft-bounces" label="14 December 2026" tags={["New features", "Bug fixes"]} rss={{ title: "Only an invalid address is a hard bounce" }}>
+  ## Hard and soft bounces
+
+Each bounced message now shows whether it was a hard or soft bounce. Only an invalid address is hard, and it unsubscribes the contact from the campaign's subscription group. Every other final failure is soft. The message is marked bounced with its cause and the contact stays subscribed. The recipient list on a campaign's **Delivery** tab labels each bounce **Hard** or **Soft**, and the campaign recipients and event APIs return the same value as `bounce_type`. Older bounces get a type from their stored cause. New soft final failures appear in events as `email_soft_bounced`. See [Hard and soft bounces](/guides/campaign-bounce-reporting#hard-and-soft-bounces).
+
+  ## Bug fixes
+
+A permanent failure from managed delivery used to unsubscribe the contact whatever the cause, including blocked sending IPs and policy rejections. Now only an invalid address unsubscribes, so a contact whose message was refused for another reason stays eligible for your next send.
+
+</Update>
+
 <Update label="14 December 2026" tags={["Improvements"]} rss={{ title: "Campaigns open on the Channel step" }}>
   ## Improvements
 

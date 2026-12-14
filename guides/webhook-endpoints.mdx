@@ -134,7 +134,7 @@ The `event_type` value in the webhook payload matches the names below exactly.
 
 | Event | When it triggers |
 |---|---|
-| `delivery.dsn-perm-fail` | A permanent delivery failure was received, so the address should usually be treated as a hard bounce. |
+| `delivery.dsn-perm-fail` | A permanent delivery failure was received. Treat it as a hard bounce only when the address is invalid. Any other cause, such as a blocked sending IP or a policy rejection, is a soft bounce. See [Hard and soft bounces](/guides/campaign-bounce-reporting#hard-and-soft-bounces). |
 | `delivery.dsn-temp-fail` | A temporary delivery failure was received, so the message may still be retried before it expires. |
 | `delivery.failed` | Spotzee could not deliver the message after the available attempts or delivery window ended. |
 | `delivery.mail-from-rejected` | The recipient side rejected the sender address during the delivery conversation. |

@@ -57,6 +57,8 @@ Recognised raw aliases are retained; historical event names are not renamed. The
 
 A recognised failure still returns `category: "unknown"` when its evidence is missing, unmatched, or ambiguous. Read `reason` to distinguish `missing_evidence`, `unmatched`, and `ambiguous`. An event name alone does not establish a cause. See the [category identifiers and UI labels](/guides/campaign-bounce-reporting#category-identifiers-and-ui-labels).
 
+A final delivery failure is stored as `email_hard_bounced` only when its cause is `invalid_recipient`. Any other final failure is stored as `email_soft_bounced` with `final: true`, and the contact stays subscribed. Events stored before this rule took effect keep their original names. Every bounce event carries `bounce_type`, even without `include_bounce_classification`: `hard` for `invalid_recipient` and `soft` for every other cause, older events included. See [Hard and soft bounces](/guides/campaign-bounce-reporting#hard-and-soft-bounces).
+
 `final` describes delivery-finality. When a temporary response has no evidence of retry exhaustion, `final: false` applies even if the original sending process has already stopped. Permanent submission rejection can establish `final: true`, as can proven retry exhaustion or evidence of a final delivery failure. Diagnostic `severity` remains independent. A confirmed final failure can have temporary or unknown severity, while `severity: "unknown"` alone does not establish that delivery failed.
 
 `final: false` also covers uncertainty. It does not confirm delivery or promise an automatic retry, and uncertain submission acceptance needs evidence beyond this field before you decide to resend. Escape untrusted diagnostic text before rendering it.

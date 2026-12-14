@@ -1,7 +1,7 @@
 ---
 title: "Campaign bounce reporting"
-description: "Read campaign bounce totals, filter affected messages by cause, and inspect delivery diagnostics."
-keywords: ["campaign bounce reporting", "bounce categories", "bounced messages", "unclassified", "delivery diagnostics"]
+description: "Read campaign bounce totals, filter affected messages by cause, tell hard bounces from soft ones, and inspect delivery diagnostics."
+keywords: ["campaign bounce reporting", "bounce categories", "bounced messages", "hard bounce", "soft bounce", "unclassified", "delivery diagnostics"]
 ---
 
 Start with the campaign summary to see how many messages bounced and which causes were identified. Filter its recipient messages by a cause, then inspect the diagnostic for an individual send. Event queries give you a separate view of occurrences, unique-contact counts, and trends.
@@ -35,6 +35,16 @@ curl --get "https://apix.spotzee.com/api/client/campaigns/$CAMPAIGN_ID/recipient
 The response has one row per message, including repeated sends to the same contact. Read `bounce_classification` for its diagnostic, severity, finality, and evidence reason; it can be `null` when no valid classification is stored. `email` is the destination recorded for that send and can be `null` when the original destination was not retained.
 
 Pages default to 25 messages, with a maximum of 100. They sort by `send_at` descending, with contact and reference identifiers breaking ties. Use `direction=asc` for ascending order. Pass `next` or `prev` as the next request's `cursor`, retaining the same filters and direction. These cursor field names differ from the Events API's `nextCursor` and `prevCursor`.
+
+## Hard and soft bounces
+
+Only an invalid address is a hard bounce. When managed delivery reports a final failure with the cause `invalid_recipient`, Spotzee marks the message bounced and unsubscribes the contact from the campaign's subscription group. Later sends to that group skip them.
+
+Every other final failure is a soft bounce. A blocked sending IP, a policy or content rejection, a full mailbox and an Unclassified cause all count as soft. Spotzee marks the message bounced with its cause and leaves the contact's subscriptions as they were, so they stay eligible for your next send.
+
+Each bounced row in the recipients response carries `bounce_type`, set to `hard` or `soft`. Rows that did not bounce return `null`. The recipient list on a campaign's **Delivery** tab shows the same value as a **Hard** or **Soft** label. Messages that bounced before this rule took effect get a type from their stored cause, and their stored records stay unchanged.
+
+This rule covers managed delivery. Bounce handling for other configured providers can differ.
 
 ## Category identifiers and UI labels
 
