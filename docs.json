@@ -332,6 +332,7 @@
               "GET /users/me",
               "GET /users/{userId}",
               "DELETE /users/{userId}",
+              "DELETE /users/{userId}/email-suppressions",
               "POST /users/{userId}/sessions"
             ]
           },

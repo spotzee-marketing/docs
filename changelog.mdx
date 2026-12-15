@@ -7,6 +7,17 @@ rss: true
 
 The Spotzee API uses date-based versions. Pin a version with the `Spotzee-Version` request header. See [API versioning](/guides/api-versioning) for the full pinning model.
 
+<Update id="email-suppression" label="15 December 2026" tags={["New features"]} rss={{ title: "Bounced and complained addresses are suppressed" }}>
+  ## Suppressed addresses
+
+An address that hard-bounces as invalid, or whose recipient reports your email as spam, is now suppressed in that project. Every contact with that address stops getting campaign email, whatever their subscription state. Blast campaigns leave them out of the audience, and journey and trigger campaigns record the message as **Suppressed** and send nothing. Skipped messages are not counted as sent and are not charged as usage.
+
+A hard bounce no longer unsubscribes the contact, and a spam complaint does not either. Resubscribing, importing or syncing the contact leaves the suppression in place. Only a new email address on the contact, or an admin removing the suppression, lifts it.
+
+Suppressed contacts show a **Suppressed** badge on their profile, where an editor can remove the suppression. The contacts list filters by suppression reason, and a campaign's **Delivery** tab shows how many recipients it skipped. The API returns `email_suppression` on every contact. See [Suppressed addresses](/guides/campaign-bounce-reporting#suppressed-addresses).
+
+</Update>
+
 <Update id="bounce-causes" label="15 December 2026" tags={["Improvements"]} rss={{ title: "More bounces show their cause" }}>
   ## Improvements
 
@@ -24,6 +35,8 @@ Each bounced message now shows whether it was a hard or soft bounce. Only an inv
   ## Bug fixes
 
 A permanent failure from managed delivery used to unsubscribe the contact whatever the cause, including blocked sending IPs and policy rejections. Now only an invalid address unsubscribes, so a contact whose message was refused for another reason stays eligible for your next send.
+
+From 15 December 2026 a hard bounce suppresses the address instead of unsubscribing the contact. See [Suppressed addresses](#email-suppression).
 
 </Update>
 
