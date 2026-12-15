@@ -40,6 +40,8 @@ A repeatable job that:
     | `customers.locale` | `locale` |
     | `customers.first_name`, `last_name` | `data.first_name`, `data.last_name` |
     | _everything else_ | `data.<your_key>` |
+
+    `email` must be a valid address. Every route that adds contacts checks it the same way: identify, source sync, contacts created in the dashboard, CSV import and the trigger campaign send. A malformed address is refused with a validation error, and a CSV import skips that row. If a contact saved earlier has a malformed address, a send to it fails before any mail goes out and is recorded as an invalid address.
   </Step>
   <Step title="Pick the batch endpoint that fits">
     Two batch endpoints are available. Both accept up to 100 contacts per call as a bare JSON array:
