@@ -63,7 +63,7 @@ A final delivery failure is stored as `email_hard_bounced` only when its cause i
 
 `final: false` also covers uncertainty. It does not confirm delivery or promise an automatic retry, and uncertain submission acceptance needs evidence beyond this field before you decide to resend. Escape untrusted diagnostic text before rendering it.
 
-Valid stored classifications remain when delivery evidence supports them, while historical enrichment can correct a contradictory submission classification in the response without updating the stored event. Missing historical evidence stays unclassified. `classified_at` records when classification occurred, not when the event happened or how fresh the report is.
+Valid stored classifications remain when delivery evidence supports them, while historical enrichment can correct a contradictory submission classification in the response without updating the stored event. An event stored as Unclassified reports the cause under the current rules when its retained response now matches one, and the stored event stays unchanged. Missing historical evidence stays unclassified. `classified_at` records when classification occurred, not when the event happened or how fresh the report is.
 
 `email_completed` records processing completion only. For the same message, `email_delivered` confirms acceptance by the recipient's server without establishing inbox placement, so correlate events using its reference within the contact and campaign. Delivery of another message to the same contact does not resolve the outcome for this message.
 

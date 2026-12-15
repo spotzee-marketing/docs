@@ -30,7 +30,7 @@ curl --get "https://apix.spotzee.com/api/client/campaigns/$CAMPAIGN_ID/recipient
   --data-urlencode 'limit=25'
 ```
 
-`bounce_category` selects bounced messages with that cause. Use `bounce_category=unknown` for unclassified bounces, including historical messages with no recognised stored category. Without a cause filter, `segment` accepts `all`, `sent`, `opened`, or `bounced`.
+`bounce_category` selects bounced messages with that cause. Use `bounce_category=unknown` for unclassified bounces, including historical messages that no current rule recognises. Without a cause filter, `segment` accepts `all`, `sent`, `opened`, or `bounced`.
 
 The response has one row per message, including repeated sends to the same contact. Read `bounce_classification` for its diagnostic, severity, finality, and evidence reason; it can be `null` when no valid classification is stored. `email` is the destination recorded for that send and can be `null` when the original destination was not retained.
 
@@ -42,7 +42,11 @@ Only an invalid address is a hard bounce. When managed delivery reports a final 
 
 Every other final failure is a soft bounce. A blocked sending IP, a policy or content rejection, a full mailbox and an Unclassified cause all count as soft. Spotzee marks the message bounced with its cause and leaves the contact's subscriptions as they were, so they stay eligible for your next send.
 
-Each bounced row in the recipients response carries `bounce_type`, set to `hard` or `soft`. Rows that did not bounce return `null`. The recipient list on a campaign's **Delivery** tab shows the same value as a **Hard** or **Soft** label. Messages that bounced before this rule took effect get a type from their stored cause, and their stored records stay unchanged.
+Each bounced row in the recipients response carries `bounce_type`, set to `hard` or `soft`. Rows that did not bounce return `null`. The recipient list on a campaign's **Delivery** tab shows the same value as a **Hard** or **Soft** label. Messages that bounced before this rule took effect get a type from their cause, and their stored records stay unchanged.
+
+## Causes for past bounces
+
+A past bounce stored as Unclassified may now show a cause. When Spotzee recognises its retained delivery response, the recipient list and the recipients and event APIs report the cause under the current rules. A past bounce whose response shows the address was invalid now shows **Invalid recipient** and is labelled **Hard**. Reading the cause this way changes no subscription. Campaign totals in `delivery.bounce_categories` count each message's stored cause, so they can still include these messages as Unclassified.
 
 This rule covers managed delivery. Bounce handling for other configured providers can differ.
 
@@ -65,7 +69,9 @@ Use the identifier in API filters. The UI displays its corresponding label:
 | `transport_error` | Transport error |
 | `unknown` | Unclassified |
 
-Unclassified means the available evidence does not identify a cause. It does not mean the message was delivered. Classification coverage depends on the delivery path and retained evidence; other configured providers do not have the same guaranteed classification coverage as managed delivery.
+**Policy blocked** includes a refusal that states no cause, such as `550 Rejected`, `554 Access Denied` or `550 blocked`. The receiving server refused the message without saying why, so it counts as a soft bounce. A temporary refusal that states no cause stays Unclassified.
+
+Unclassified means the available evidence does not identify a cause. Usually the receiving server's response is one Spotzee has not reviewed yet. Spotzee reviews frequent Unclassified responses and adds a rule for each one it can identify. Some responses stay Unclassified on purpose, such as greylisting and a message that expired before any delivery attempt. Unclassified does not mean the message was delivered. Classification coverage depends on the delivery path and retained evidence; other configured providers do not have the same guaranteed classification coverage as managed delivery.
 
 ## Reconcile message and event reports
 
