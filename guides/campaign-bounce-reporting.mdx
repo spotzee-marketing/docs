@@ -38,7 +38,7 @@ Pages default to 25 messages, with a maximum of 100. They sort by `send_at` desc
 
 ## Hard and soft bounces
 
-Only an invalid address is a hard bounce. When managed delivery reports a final failure with the cause `invalid_recipient`, Spotzee marks the message bounced and unsubscribes the contact from the campaign's subscription group. Later sends to that group skip them.
+Only an invalid address is a hard bounce. When managed delivery reports a final failure with the cause `invalid_recipient`, Spotzee marks the message bounced and suppresses the address it was sent to. Every contact in the project with that address is suppressed, and later email sends skip them. A bounce no longer unsubscribes the contact: their subscription groups stay as they were. Contacts unsubscribed by an earlier bounce stay unsubscribed.
 
 Every other final failure is a soft bounce. A blocked sending IP, a policy or content rejection, a full mailbox and an Unclassified cause all count as soft. Spotzee marks the message bounced with its cause and leaves the contact's subscriptions as they were, so they stay eligible for your next send.
 
