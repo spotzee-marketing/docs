@@ -7,6 +7,15 @@ rss: true
 
 The Spotzee API uses date-based versions. Pin a version with the `Spotzee-Version` request header. See [API versioning](/guides/api-versioning) for the full pinning model.
 
+<Update id="bounce-causes" label="15 December 2026" tags={["Improvements"]} rss={{ title: "More bounces show their cause" }}>
+  ## Improvements
+
+Spotzee now recognises more of the responses receiving servers send when they refuse a message, so fewer bounces show as Unclassified. A refusal that states no cause, such as `550 Rejected` or `550 blocked`, is now **Policy blocked** and counts as a soft bounce. A blocklist listing of the sending server or domain is **Reputation blocked**, and only explicit wording that the address does not exist is **Invalid recipient**.
+
+Past bounces stored as Unclassified may now show a cause in the campaign recipient list and the recipients and event APIs. A past bounce whose response shows the address was invalid now shows as **Hard**. Unclassified now means a response Spotzee has not reviewed yet. See [Causes for past bounces](/guides/campaign-bounce-reporting#causes-for-past-bounces).
+
+</Update>
+
 <Update id="hard-and-soft-bounces" label="14 December 2026" tags={["New features", "Bug fixes"]} rss={{ title: "Only an invalid address is a hard bounce" }}>
   ## Hard and soft bounces
 
