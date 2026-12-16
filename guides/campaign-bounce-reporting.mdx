@@ -69,9 +69,9 @@ A message a campaign already recorded as **Suppressed** stays that way after the
 
 ### Find suppressed contacts
 
-- **Contact profile**: a **Suppressed** badge. Select it to see the reason, the date and the address.
+- **Contact profile**: a **Suppressed** badge. Select it to see the reason and the date. The profile does not show the suppressed address; the API returns it.
 - **Contacts list**: filter by **Suppressed: any reason**, **Suppressed: hard bounce** or **Suppressed: spam**.
-- **Campaign Delivery tab**: **Skipped: suppressed** counts the recipients the campaign skipped, and the recipient list shows each skipped message as **Suppressed**.
+- **Campaign Delivery tab**: on a blast campaign, **Skipped: suppressed** counts the recipients the campaign skipped. A journey or trigger campaign shows no skipped count; select the **Suppressed** filter on its recipient list to see its suppressed messages. The recipient list shows each message recorded as **Suppressed**.
 - **API**: every contact carries `email_suppression`. It is `null`, or an object with `reason`, `address` and `suppressed_at`. A campaign's `delivery.suppressed` counts the contacts a blast left out of its audience, and `delivery.suppressed_sends` counts messages recorded as `suppressed`. Add the two for the total skipped. Neither is part of `delivery.total`.
 
 ### Remove a suppression
