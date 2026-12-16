@@ -1,7 +1,7 @@
 ---
 title: "Campaign bounce reporting"
 description: "Read campaign bounce totals, filter affected messages by cause, tell hard bounces from soft ones, and inspect delivery diagnostics."
-keywords: ["campaign bounce reporting", "bounce categories", "bounced messages", "hard bounce", "soft bounce", "unclassified", "delivery diagnostics"]
+keywords: ["campaign bounce reporting", "bounce categories", "bounced messages", "hard bounce", "soft bounce", "unclassified", "delivery diagnostics", "suppressed address", "spam complaint", "remove suppression"]
 ---
 
 Start with the campaign summary to see how many messages bounced and which causes were identified. Filter its recipient messages by a cause, then inspect the diagnostic for an individual send. Event queries give you a separate view of occurrences, unique-contact counts, and trends.
@@ -38,11 +38,66 @@ Pages default to 25 messages, with a maximum of 100. They sort by `send_at` desc
 
 ## Hard and soft bounces
 
-Only an invalid address is a hard bounce. When managed delivery reports a final failure with the cause `invalid_recipient`, Spotzee marks the message bounced and unsubscribes the contact from the campaign's subscription group. Later sends to that group skip them.
+Only an invalid address is a hard bounce. When managed delivery reports a final failure with the cause `invalid_recipient`, Spotzee marks the message bounced and suppresses the address it was sent to. See [Suppressed addresses](#suppressed-addresses). A bounce no longer unsubscribes the contact: their subscription groups stay as they were. Contacts unsubscribed by an earlier bounce stay unsubscribed.
 
 Every other final failure is a soft bounce. A blocked sending IP, a policy or content rejection, a full mailbox and an Unclassified cause all count as soft. Spotzee marks the message bounced with its cause and leaves the contact's subscriptions as they were, so they stay eligible for your next send.
 
 Each bounced row in the recipients response carries `bounce_type`, set to `hard` or `soft`. Rows that did not bounce return `null`. The recipient list on a campaign's **Delivery** tab shows the same value as a **Hard** or **Soft** label. Messages that bounced before this rule took effect get a type from their cause, and their stored records stay unchanged.
+
+## Suppressed addresses
+
+A suppressed contact gets no campaign email, whatever their subscription state. Spotzee suppresses an address for one of two reasons:
+
+| Reason | API value | Cause |
+| --- | --- | --- |
+| Hard bounce | `hard_bounce` | Managed delivery reports a final failure with the cause `invalid_recipient`. |
+| Spam complaint | `complaint` | The recipient reports a campaign email as spam. |
+
+The suppression covers every contact in the same project whose current address matches the address the message went to, ignoring letter case and surrounding spaces. Contacts in your other projects are not affected. Neither reason unsubscribes anyone, so subscription groups stay as they were. This covers bounces and complaints from managed delivery. Other configured providers can differ.
+
+### What a suppression stops
+
+A blast campaign leaves suppressed contacts out when it builds its audience. A journey or trigger campaign records the message as **Suppressed** and sends nothing. A message already waiting to send is stopped if the contact becomes suppressed before it goes out. A journey email step that reaches a suppressed contact ends with an error, which ends that contact's journey.
+
+Suppressed messages are not counted as sent, pending or in the total. They do not change delivery or bounce rates, and they are not charged as usage.
+
+### What lifts a suppression
+
+Only two things lift it: a new email address on the contact, or an admin removing it. Subscribing or resubscribing the contact, an import, a bulk action, a sync from a connected integration and a form signup all leave it in place. A suppression does not expire.
+
+A message a campaign already recorded as **Suppressed** stays that way after the address changes. The new address counts from the next campaign.
+
+### Find suppressed contacts
+
+- **Contact profile**: a **Suppressed** badge. Select it to see the reason, the date and the address.
+- **Contacts list**: filter by **Suppressed: any reason**, **Suppressed: hard bounce** or **Suppressed: spam complaint**.
+- **Campaign Delivery tab**: **Skipped: suppressed** counts the recipients the campaign skipped, and the recipient list shows each skipped message as **Suppressed**.
+- **API**: every contact carries `email_suppression`. It is `null`, or an object with `reason`, `address` and `suppressed_at`. A campaign's `delivery.suppressed` counts the contacts a blast left out of its audience, and `delivery.suppressed_sends` counts messages recorded as `suppressed`. Add the two for the total skipped. Neither is part of `delivery.total`.
+
+### Remove a suppression
+
+Removing a suppression lets campaign email reach the address again. You need the project `editor` role or higher. You remove one contact at a time. There is no bulk removal.
+
+<Steps>
+<Step title="Open the contact">
+Open the contact's profile and select the **Suppressed** badge.
+</Step>
+
+<Step title="Remove it">
+Select **Remove suppression**, then **Remove**. For a spam complaint, the confirmation reminds you that the contact reported your email as spam.
+</Step>
+</Steps>
+
+The contact's timeline records the removal with the admin who made it, the reason and the address.
+
+To remove a suppression through the API, use an organisation API key (`ok_…`). A project key is refused with `403`, because the timeline entry names the admin.
+
+```bash
+curl --request DELETE "https://apix.spotzee.com/api/admin/projects/$PROJECT_ID/users/$USER_ID/email-suppressions" \
+  --header "Authorization: Bearer $SPOTZEE_ORG_API_KEY"
+```
+
+The response is the updated contact. A contact that is not suppressed is returned unchanged, and nothing is recorded. The call is limited to 60 requests per minute per organisation and returns `429` with `Retry-After` past that.
 
 ## Causes for past bounces
 
