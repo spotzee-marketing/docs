@@ -1,6 +1,6 @@
 # Documentation authoring workflow
 
-Use this workflow for every new, moved, or materially edited reader-facing documentation page or prose block. Complete the placement gate before writing and apply the humanize skill before release when the change qualifies.
+Use this workflow for every new, moved, or materially edited reader-facing documentation page or prose block. Complete the placement gate before writing and run the polish pass before release when the change qualifies.
 
 ## Spotzee release boundaries
 
@@ -92,11 +92,11 @@ Humanisation is required when the change adds reader-facing prose, changes sente
 
 Humanisation is not required for an exact technical-token correction, metadata-only edit, punctuation-only edit, generated artifact, code-only change, or agent-only instruction. Record `Humanisation: skipped — <exact exemption>` when skipping it.
 
-## 5. Apply the humanize skill
+## 5. Run the polish pass
 
-Read `~/.agents/skills/humanize/SKILL.md` before rewriting qualifying prose. The same skill is available through `~/.claude/skills/humanize`. Follow its rewrite protocol, hard rules, literal pre-output scan and self-checks. Use its technical register for developer documentation and preserve the verified meaning.
+Read `/Users/rj/Desktop/GIT-REPOS/ja-k8s/AA-claude-prompts/polish-pass.md` and run it once over the qualifying prose: its critique, approval of the text, one paid `humanise` call, then the patch that restores the protected set. The frozen baseline is the claims source, and the patched copy must preserve its verified meaning. If the `humanise` command is unavailable, stop and report it.
 
-This workflow additionally protects supplied SEO and long-tail keywords, technical entities, code tokens, commands, URLs, source links, numbers, units, product/protocol/provider names, schema fields, verified factual claims, frontmatter, heading hierarchy, code, tables, list structure, image markup, FAQ questions, link destinations, Australian English, and the repository's concise developer-docs voice.
+The protected set for this workflow is supplied SEO and long-tail keywords, technical entities, code tokens, commands, URLs, source links, numbers, units, product/protocol/provider names, schema fields, verified factual claims, frontmatter, heading hierarchy, code, tables, list structure, image markup, FAQ questions, link destinations, Australian English, and the repository's concise developer-docs voice.
 
 Keep source citations and detailed review notes in private storage. Preserve historical review evidence. This repository is public: `.mintignore` excludes files from the website only. Track only public-safe workflow rules and validation summaries here.
 
@@ -123,7 +123,7 @@ Report:
 ```text
 Placement: <tab → group → subgroup → page>
 Disposition: <keep | move | split | merge>
-Humanisation: <skipped — exact exemption | complete — humanize skill applied and checked | held — exact reason>
+Humanisation: <skipped — exact exemption | complete — polish pass run, protected set patched | held — exact reason>
 Preservation: <protected counts unchanged; claims verified>
 Status: <checks and release state>
 ```
