@@ -62,7 +62,7 @@ The SDK sends `traits` as the contact's `data` fields. Read [Define custom conta
 
 A few traits map to specific behaviour:
 
-- **`email`** and **`phone`**: top-level fields the email and SMS channels read from. Pass them through `identify` arguments rather than nesting them in `traits` so the SDK puts them in the right place.
+- **`email`** and **`phone`**: top-level fields the email and SMS channels read from. Pass them through `identify` arguments rather than nesting them in `traits` so the SDK puts them in the right place. Spotzee refuses an `identify` call whose `email` isn't a valid address with a `422` validation error and saves nothing, so check the address before you send it.
 - **`timezone`** and **`locale`**: drive personalisation and send-time logic. Pass them through `identify` arguments. The browser SDK does not infer them; if you want browser locale, read `navigator.language` and pass it in.
 
 ## Anonymous to known: automatic alias

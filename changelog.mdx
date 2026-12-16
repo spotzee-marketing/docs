@@ -7,6 +7,13 @@ rss: true
 
 The Spotzee API uses date-based versions. Pin a version with the `Spotzee-Version` request header. See [API versioning](/guides/api-versioning) for the full pinning model.
 
+<Update id="malformed-email-addresses" label="16 December 2026" tags={["Bug fixes"]} rss={{ title: "Malformed email addresses are refused when contacts are added" }}>
+  ## Bug fixes
+
+Identify, source sync, CSV import and contacts created in the dashboard used to accept an email address that wasn't valid, and a later send to it was refused by the receiving server. Now each of them refuses a malformed address with the same validation error the trigger campaign send already returned. A CSV import skips those rows, imports the rest and reports which rows it skipped. A send to a contact saved earlier with a malformed address now fails before any mail goes out and is recorded as an invalid address. See [Sync users](/guides/sync-users) for the rules.
+
+</Update>
+
 <Update id="email-suppression" label="15 December 2026" tags={["New features"]} rss={{ title: "Bounced and complained addresses are suppressed" }}>
   ## Suppressed addresses
 

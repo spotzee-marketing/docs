@@ -28,7 +28,7 @@ Send your first campaign with Spotzee. You'll create an account, import a small 
   </Step>
 
   <Step title="Import users">
-    Open **Lists**, create or select a list, and choose **Import users**. Download the CSV template. Include an `external_id` column for each user; you can also include email, phone, name, and custom attributes.
+    Open **Lists**, create or select a list, and choose **Import users**. Download the CSV template. Include an `external_id` column for each user; you can also include email, phone, name, and custom attributes. Spotzee skips any row whose email isn't a valid address and imports the rest. The upload response gives the number of skipped rows and lists the first 100 by spreadsheet row number and `external_id`.
   </Step>
 
   <Step title="Create a campaign">
