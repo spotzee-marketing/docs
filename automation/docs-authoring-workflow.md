@@ -94,7 +94,7 @@ Humanisation is not required for an exact technical-token correction, metadata-o
 
 ## 5. Run the polish pass
 
-Read `/Users/rj/Desktop/GIT-REPOS/ja-k8s/AA-claude-prompts/polish-pass.md` and run it once over the qualifying prose: its critique, approval of the text, one paid `humanise` call, then the patch that restores the protected set. The frozen baseline is the claims source, and the patched copy must preserve its verified meaning. If the `humanise` command is unavailable, stop and report it.
+Read `/Users/rj/Desktop/GIT-REPOS/ja-k8s/AA-claude-prompts/polish-pass.md` and run it once over the qualifying prose: its critique, approval of the text, one `humanise` call, then the patch that restores the protected set. The frozen baseline is the claims source, and the patched copy must preserve its verified meaning. If the `humanise` command is unavailable, stop and report it.
 
 The protected set for this workflow is supplied SEO and long-tail keywords, technical entities, code tokens, commands, URLs, source links, numbers, units, product/protocol/provider names, schema fields, verified factual claims, frontmatter, heading hierarchy, code, tables, list structure, image markup, FAQ questions, link destinations, Australian English, and the repository's concise developer-docs voice.
 
