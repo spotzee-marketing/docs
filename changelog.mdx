@@ -7,6 +7,13 @@ rss: true
 
 The Spotzee API uses date-based versions. Pin a version with the `Spotzee-Version` request header. See [API versioning](/guides/api-versioning) for the full pinning model.
 
+<Update id="list-member-counts" label="19 December 2026" tags={["Bug fixes"]} rss={{ title: "List member counts update after an import finishes" }}>
+  ## Bug fixes
+
+A large CSV upload to a static list could leave the list showing 0 members, even though every contact was imported and added. The count was taken as the upload started and never refreshed. Now the count updates a few seconds after the last contact is added, so it matches the list once the import finishes.
+
+</Update>
+
 <Update id="malformed-email-addresses" label="16 December 2026" tags={["Bug fixes"]} rss={{ title: "Malformed email addresses are refused when contacts are added" }}>
   ## Bug fixes
 
