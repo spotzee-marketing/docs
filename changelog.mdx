@@ -7,6 +7,13 @@ rss: true
 
 The Spotzee API uses date-based versions. Pin a version with the `Spotzee-Version` request header. See [API versioning](/guides/api-versioning) for the full pinning model.
 
+<Update id="list-upload-errors" label="20 December 2026" tags={["Bug fixes"]} rss={{ title: "List upload errors say what is wrong with the file" }}>
+  ## Bug fixes
+
+When a large CSV uploaded to a list had a problem, such as a missing `external_id` column, the upload failed with "An error occurred with this request." It now fails with the reason, so you know what to fix in the file. Deleting contacts by CSV upload on the Users page works the same way.
+
+</Update>
+
 <Update id="list-upload-confirmation" label="19 December 2026" tags={["Improvements"]} rss={{ title: "List uploads confirm the file arrived" }}>
   ## Improvements
 
