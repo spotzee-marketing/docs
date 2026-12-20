@@ -46,7 +46,7 @@ Each bounced row in the recipients response carries `bounce_type`, set to `hard`
 
 ## Bounce warnings
 
-While an email campaign is running, Spotzee checks its bounces every 5 minutes. When bounces pass a warning level, the campaign's **Delivery** tab shows a **Bounce warning** with one line for each level passed, giving the count, the total it was measured against, and the share.
+Spotzee will monitor bounces of an email campaign every 5 minutes during the campaign. If the bounces exceed a warning level, there will be a **Bounce warning** in the **Delivery** tab of the campaign, with one line for each warning level exceeded. The line will include the number of bounces, the total it was compared to and the percentage.
 
 | Warning line | When it appears |
 | --- | --- |
@@ -57,11 +57,11 @@ While an email campaign is running, Spotzee checks its bounces every 5 minutes. 
 | Unclassified bounces above 5% in a 5-minute window | **Unclassified** bounces are more than 5% of the messages accepted for delivery in one window. |
 | Bounces more than doubled from the previous 5-minute window | The number of bounces, or of hard bounces, more than doubled from the window before, and so did its share of accepted messages. |
 
-A window counts only when at least 200 messages were accepted for delivery in it, so a quiet window cannot raise a warning. The campaign-wide line waits for at least 200 recipients. The warnings count bounces that managed delivery reports. Other configured providers can differ.
+Only windows with at least 200 messages accepted for delivery will be counted. So if it's a quiet window, there will be no warning. The line for the entire campaign will wait for at least 200 recipients. The bounces counted are the ones reported by managed delivery. Other configured providers may vary.
 
-Each line is recorded once per campaign and stays on the **Delivery** tab. The warning shows in the dashboard only; the API does not return it.
+Each line will be registered only once per campaign. It will remain in the **Delivery** tab. The warning is only visible in the dashboard. It's not available via API.
 
-A warning does not pause or stop the campaign. To stop sending, select **Abort campaign**. A hard bounce means the receiving server reported that the address does not exist, and Spotzee suppresses that address. See [Suppressed addresses](#suppressed-addresses). A rising hard-bounce share means the list you are sending to holds addresses that are no longer valid. Before you send to that list again, verify its remaining addresses, starting with the ones you have not sent to recently.
+The warning will not suspend or halt the campaign. If you want to halt the sending, you can choose **Abort campaign**. Hard bounce means the receiving server has reported that the address doesn't exist. Spotzee will suppress that address. See [Suppressed addresses](#suppressed-addresses). If you see an increasing percentage of hard bounces, it means that the list you are sending to contains addresses that are no longer valid. Make sure to check the remaining addresses of the list before sending to it again. Start with the addresses you haven't sent to recently.
 
 ## Suppressed addresses
 
