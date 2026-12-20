@@ -1,7 +1,7 @@
 ---
 title: "Campaign bounce reporting"
 description: "Read campaign bounce totals, filter affected messages by cause, tell hard bounces from soft ones, and inspect delivery diagnostics."
-keywords: ["campaign bounce reporting", "bounce categories", "bounced messages", "hard bounce", "soft bounce", "unclassified", "delivery diagnostics", "suppressed address", "spam complaint", "remove suppression"]
+keywords: ["campaign bounce reporting", "bounce categories", "bounced messages", "hard bounce", "soft bounce", "unclassified", "delivery diagnostics", "suppressed address", "spam complaint", "remove suppression", "bounce warning"]
 ---
 
 Start with the campaign summary to see how many messages bounced and which causes were identified. Filter its recipient messages by a cause, then inspect the diagnostic for an individual send. Event queries give you a separate view of occurrences, unique-contact counts, and trends.
@@ -43,6 +43,25 @@ Only an invalid address is a hard bounce. When managed delivery reports a final 
 Every other final failure is a soft bounce. A blocked sending IP, a policy or content rejection, a full mailbox and an Unclassified cause all count as soft. Spotzee marks the message bounced with its cause and leaves the contact's subscriptions as they were, so they stay eligible for your next send.
 
 Each bounced row in the recipients response carries `bounce_type`, set to `hard` or `soft`. Rows that did not bounce return `null`. The recipient list on a campaign's **Delivery** tab shows the same value as a **Hard** or **Soft** label. Messages that bounced before this rule took effect get a type from their cause, and their stored records stay unchanged.
+
+## Bounce warnings
+
+Spotzee will monitor bounces of an email campaign every 5 minutes during the campaign. If the bounces exceed a warning level, there will be a **Bounce warning** in the **Delivery** tab of the campaign, with one line for each warning level exceeded. The line will include the number of bounces, the total it was compared to and the percentage.
+
+| Warning line | When it appears |
+| --- | --- |
+| Hard bounces above 5% in two 5-minute windows in a row | Hard bounces are more than 5% of the messages accepted for delivery in each of two 5-minute windows in a row. |
+| All bounces above 15% in two 5-minute windows in a row | All bounces are more than 15% of the messages accepted for delivery in each of two windows in a row. |
+| Bounces above 10% of this campaign's recipients | Bounced messages are more than 10% of the campaign's recipients. |
+| 150 or more receiver blocks in two 5-minute windows in a row | **Reputation blocked** and **Policy blocked** bounces together reach 150 or more in each of two windows in a row. |
+| Unclassified bounces above 5% in a 5-minute window | **Unclassified** bounces are more than 5% of the messages accepted for delivery in one window. |
+| Bounces more than doubled from the previous 5-minute window | The number of bounces, or of hard bounces, more than doubled from the window before, and so did its share of accepted messages. |
+
+Only windows with at least 200 messages accepted for delivery will be counted. So if it's a quiet window, there will be no warning. The line for the entire campaign will wait for at least 200 recipients. The bounces counted are the ones reported by managed delivery. Other configured providers may vary.
+
+Each line will be registered only once per campaign. It will remain in the **Delivery** tab. The warning is only visible in the dashboard. It's not available via API.
+
+The warning will not suspend or halt the campaign. If you want to halt the sending, you can choose **Abort campaign**. Hard bounce means the receiving server has reported that the address doesn't exist. Spotzee will suppress that address. See [Suppressed addresses](#suppressed-addresses). If you see an increasing percentage of hard bounces, it means that the list you are sending to contains addresses that are no longer valid. Make sure to check the remaining addresses of the list before sending to it again. Start with the addresses you haven't sent to recently.
 
 ## Suppressed addresses
 

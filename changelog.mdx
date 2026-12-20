@@ -28,6 +28,13 @@ A large CSV upload to a static list could leave the list showing 0 members, even
 
 </Update>
 
+<Update id="bounce-warnings" label="16 December 2026" tags={["New features"]} rss={{ title: "Running campaigns warn when bounces climb" }}>
+  ## Bounce warnings
+
+A running email campaign is now checked for bounces every 5 minutes. When hard bounces stay above 5% for two 5-minute windows in a row, or bounces pass another warning level, the campaign's **Delivery** tab shows a **Bounce warning** with one line for each level passed and the count behind it. The warning shows in the dashboard only. It does not pause the campaign, so you decide whether to select **Abort campaign**. See [Bounce warnings](/guides/campaign-bounce-reporting#bounce-warnings) for every level.
+
+</Update>
+
 <Update id="malformed-email-addresses" label="16 December 2026" tags={["Bug fixes"]} rss={{ title: "Malformed email addresses are refused when contacts are added" }}>
   ## Bug fixes
 
