@@ -1,13 +1,13 @@
 ---
 title: "Configure sync settings"
-description: "Pick which Shopify data flows into Spotzee, what (if anything) flows back, and which customer list new customers land on. Then start the initial sync."
+description: "Pick which Shopify data flows into Spotzee, what (if anything) flows back, and which customer list new customers land on. The first sync starts on its own once the store is linked and the account has a plan or trial."
 keywords: ["shopify", "sync", "settings", "customer-list", "initial-sync"]
 ---
 
-Sync settings is the control panel for one connected store. Open it from the store card menu. The drawer has three sections: data from Shopify, data to Shopify, and the customer list assignment. The initial sync button sits at the bottom.
+Sync settings is the control panel for one connected store. Open it from the store card menu. The drawer has three sections: data from Shopify, data to Shopify, and the customer list assignment. The first sync starts on its own once the store is linked to a project and the account has a plan or free trial.
 
 <Info>
-The drawer pops open automatically right after you connect a store. You can re-open it any time from the store card.
+Every store starts with all five categories from Shopify on, nothing flowing back, and a customer list Spotzee creates for the store. Change any of them here at any time.
 </Info>
 
 ## Open sync settings
@@ -68,23 +68,11 @@ Each Shopify store gets its own dedicated list. Lists already assigned to anothe
 
 You can change the assigned list. Existing contacts keep their Shopify external IDs; a re-sync updates those records rather than creating new contacts.
 
-## Run the initial sync
+## The initial sync
 
-Once toggles and customer list are configured, run the initial sync.
+The initial sync starts on its own once the store is linked and the account has a plan or free trial, and imports every existing record. Shopify admin shows its progress as "Syncing, N% done" under **Connection**, and the drawer shows it per entity. Each enabled entity processes in turn (Customers → Orders → Products → Collections). Time depends on how much data your store carries; small stores finish in seconds, large stores take a few minutes.
 
-<Steps>
-<Step title="Confirm toggles">
-Double-check the sync-from toggles, sync-to toggles, and customer list assignment in the drawer.
-</Step>
-
-<Step title="Start the initial sync">
-Choose **Start initial sync** at the bottom of the drawer.
-</Step>
-
-<Step title="Wait for completion">
-The button changes to a progress indicator. Each enabled entity processes in turn (Customers → Orders → Products → Collections). Time depends on how much data your store carries; small stores finish in seconds, large stores take a few minutes.
-</Step>
-</Steps>
+If the initial sync hasn't started, the drawer shows **Start initial sync**. Choose it to start the import.
 
 After the initial sync completes, real-time webhooks keep your data current. You don't need to re-run the initial sync unless you change settings dramatically or suspect divergence.
 

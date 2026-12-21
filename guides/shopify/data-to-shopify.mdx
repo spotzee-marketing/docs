@@ -7,7 +7,7 @@ keywords: ["shopify", "sync", "two-way", "metafields", "consent", "profile"]
 Sync isn't only one-way. The **Sync data to Shopify** section of your sync settings has four toggles that push data from Spotzee back into Shopify. Off by default. Opt in to each one.
 
 <Info>
-Reverse sync writes to Shopify customer records and metafields. The connecting OAuth grant needs the required write permissions; reconnect if the integration reports missing scopes.
+Reverse sync writes to Shopify customer records and metafields. It uses the `write_customers` permission you approved at install.
 </Info>
 
 ## The four toggles
@@ -79,7 +79,7 @@ The five categories pulling data into Spotzee.
 </Card>
 
 <Card title="Sync settings" icon="gear" href="/guides/shopify/sync-settings">
-Configure all toggles and start the initial sync.
+Configure what flows in and out, and check the initial sync.
 </Card>
 
 <Card title="Subscription preferences" icon="bell-slash" href="/guides/subscription-preferences">

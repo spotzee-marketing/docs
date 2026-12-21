@@ -12,10 +12,10 @@ Every connected Shopify store carries one of four statuses, shown as a coloured 
 
 | Status | Colour | Meaning | Typical action |
 |---|---|---|---|
-| **Connected** | Green | OAuth valid, syncs running on schedule | None. Healthy. |
+| **Connected** | Green | Access valid, data syncing | None. Healthy. |
 | **Disconnected** | Grey | Manually paused. Data preserved, sync stopped. | Reconnect when ready. |
 | **Error** | Red | Health check failed or sync errored | Drill into details, fix, re-test. |
-| **Reconnect required** | Amber | OAuth needs re-authorisation (uninstall, scope change) | Reconnect from the card menu. |
+| **Reconnect required** | Amber | Spotzee's access to the store has lapsed | Open the app in Shopify admin. See [Reconnect](/guides/shopify/disconnect#reconnect). |
 
 Statuses update as syncs run and health checks complete. Resolving the underlying cause and seeing one successful sync flips status back to **Connected** automatically.
 
@@ -48,14 +48,13 @@ The menu item changes to **Checking...** while the check runs. It typically comp
 </Step>
 
 <Step title="Read the result">
-The check returns either **Health check completed** (all five readiness items pass) or **Health check failed** (one or more failed). Open **View details** for the specific item that failed.
+The check returns either **Health check completed** (all four readiness items pass) or **Health check failed** (one or more failed). Open **View details** for the specific item that failed.
 </Step>
 </Steps>
 
-The four checks the system runs:
+The checks the system runs:
 
-- **OAuth connected**: the OAuth grant is still valid.
-- **Token not expired**: access token hasn't passed its expiry.
+- **OAuth connected**: Spotzee still has access to the store.
 - **All scopes granted**: every required scope is in place.
 - **API credentials valid**: a test call to Shopify succeeds.
 
@@ -109,7 +108,7 @@ Re-sync is safe to run repeatedly. Records match by Shopify ID, so existing cust
 
 To pause syncing without losing configuration, disconnect the store from the card menu. Status flips to **Disconnected**. To resume, reconnect.
 
-If you need to remove the integration entirely (with data deletion), use **Delete** instead of **Disconnect**. See [Disconnect, delete, reconnect](/guides/shopify/disconnect) for the differences.
+If you need to remove the integration entirely (with data deletion), use **Delete** instead of **Disconnect**. See [Disconnect and uninstall](/guides/shopify/disconnect) for the differences.
 
 ## Next steps
 
@@ -118,7 +117,7 @@ If you need to remove the integration entirely (with data deletion), use **Delet
 The five-item readiness checklist and what each failure means.
 </Card>
 
-<Card title="Disconnect, delete, reconnect" icon="plug-circle-xmark" href="/guides/shopify/disconnect">
+<Card title="Disconnect and uninstall" icon="plug-circle-xmark" href="/guides/shopify/disconnect">
 The three actions, their outcomes, and when to use each.
 </Card>
 

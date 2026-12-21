@@ -1,28 +1,22 @@
 ---
-title: "Disconnect, delete, reconnect"
-description: "The three actions you can take on a connected Shopify store, what each does to your data, and when to use each."
-keywords: ["shopify", "disconnect", "delete", "reconnect", "data-retention"]
+title: "Disconnect, reconnect, delete and uninstall"
+sidebarTitle: "Disconnect and uninstall"
+description: "Pause a Shopify store, reconnect it, delete its integration, or uninstall the app, and what each does to your data, your plan and your shoppers' data."
+keywords: ["shopify", "disconnect", "reconnect", "uninstall", "delete", "data erasure"]
 ---
 
-Three different actions, three different outcomes. Pick the right one for what you're trying to do.
+Four actions stop or restore a store's connection. Pick the one that matches what you're trying to do.
 
-| Action | What happens to data | Status after | Reversible |
+| Action | Where | What happens to data | Reversible |
 |---|---|---|---|
-| **Disconnect** | Imported data preserved. Sync paused. | Disconnected (grey) | Yes, by reconnecting |
-| **Delete** | Integration and Shopify-specific records removed; Spotzee contacts remain. | Removed | No |
-| **Reconnect** | Same data preserved. OAuth refreshed. | Connected (green) | n/a |
+| **Disconnect** | Store card in Spotzee | Imported data kept. Sync paused. | Yes, by reconnecting |
+| **Reconnect** | Store card in Spotzee, or Shopify admin | Data kept. Access restored. | n/a |
+| **Delete** | Store card in Spotzee | Shopify-specific records removed. Spotzee contacts stay. | No |
+| **Uninstall** | Shopify admin | Shopify-specific records removed. Shoppers' data erased 48 hours later. | Install again to reconnect; erased data doesn't come back |
 
 ## Disconnect
 
-**What it does.** Pauses the integration. Webhooks stop firing into Spotzee, scheduled syncs stop running. Your already-imported customer records, orders, and product data stay in Spotzee.
-
-**Use it when:**
-
-- You're temporarily pausing syncs (during a store migration, a Shopify plan change, or a long debug session).
-- You're troubleshooting and want to stop new data flowing while you investigate.
-- You're not sure whether you want to fully remove the integration but want to stop new activity.
-
-**How:**
+**What it does.** Pauses the store. New data stops arriving and scheduled syncs stop. Customers, orders and products already imported stay in Spotzee. The app stays installed in Shopify, and Shopify admin shows **Reconnect your store** until you reconnect.
 
 <Steps>
 <Step title="Open the store card menu">
@@ -30,25 +24,30 @@ Inside the project, open **Integrations** and find the store card.
 </Step>
 
 <Step title="Choose Disconnect">
-Use the card menu and pick **Disconnect**. Confirm at the prompt: "Are you sure you want to disconnect? You can reconnect later."
+Pick **Disconnect** and confirm at the prompt.
 </Step>
 </Steps>
 
-After disconnect, the status badge flips to **Disconnected** (grey). The store remains in your integration list. Reconnect later from the same menu when you're ready.
+The status badge changes to **Disconnected**.
+
+## Reconnect
+
+**What it does.** Restores Spotzee's access to the store. Sync settings, the customer list, history and existing data are kept.
+
+Use it when the store card shows **Reconnect required** or **Disconnected**.
+
+- **Reconnect required.** Spotzee's access to the store has lapsed. Open **Apps** → **Spotzee** in Shopify admin; opening the app restores access.
+- **Disconnected.** On the store card, choose **Reconnect**. Spotzee sends you to Shopify admin. Open the app there within 10 minutes and the store reconnects.
+
+The store card changes back to **Connected** and sync resumes.
 
 ## Delete
 
-**What it does.** Removes the integration and its Shopify-specific orders, checkouts, products, collections, sync settings and logs. Shopify fields are cleared from Spotzee contacts, but the contacts themselves remain. The integration card disappears from your **Integrations** page.
+**What it does.** Removes the store's integration and its Shopify-specific orders, checkouts, products, collections, sync settings and logs. Shopify fields are cleared from Spotzee contacts, but the contacts stay. The store card disappears.
 
-**Use it when:**
-
-- You're permanently moving away from a store (closing the store, switching platforms).
-- You connected the store to the wrong project and want to remove its integration data.
-- The store has been replaced by a different Shopify store at the same domain (rare, but happens with rebrands).
-
-**Be careful.** Delete is destructive and irreversible. If you might want this data back, disconnect instead and decide later.
-
-**How:**
+<Warning>
+Delete can't be undone. To stop syncing for now, disconnect instead.
+</Warning>
 
 <Steps>
 <Step title="Open the store card menu">
@@ -56,68 +55,62 @@ Use the card menu on the store you want to remove.
 </Step>
 
 <Step title="Choose Delete">
-Pick **Delete**. Confirm the destructive action prompt explicitly. Spotzee describes what gets removed before you confirm.
-</Step>
-
-<Step title="Wait for cleanup">
-Large stores can take time to clear Shopify-specific records. The card disappears once cleanup completes.
+Pick **Delete** and confirm. Large stores take a little while to clear; the card disappears when it's done.
 </Step>
 </Steps>
 
-To restore Shopify-specific records after deletion, connect the store again and run an initial sync. Existing Spotzee contacts remain separate from that new integration.
+To bring the store's records back, connect the store again. The first sync imports them again.
 
-## Reconnect
+## Uninstall the app
 
-**What it does.** Refreshes the OAuth grant. Use it when status shows **Reconnect required** (amber badge) or the integration reports missing scopes.
+Uninstall Spotzee in Shopify admin under **Settings** → **Apps**. When you do:
 
-**Sync settings, customer list assignment, history, and existing data are all preserved.** Only the OAuth credentials change.
+- Sync stops and Spotzee's access to the store is removed.
+- The store's synced orders, checkouts, products and collections are deleted, and Shopify fields are cleared from contacts.
+- The organisation's owners and admins get an email that the store was disconnected.
+- An account billed through Shopify becomes unpaid unless another of its stores is still connected. While unpaid, sending stops, and campaigns, templates, lists and projects are kept. An account that pays Spotzee directly keeps its plan. See [Plans and billing through Shopify](/guides/shopify/billing).
 
-**Use it when:**
+### What is erased 48 hours later
 
-- Status is **Reconnect required**.
-- You uninstalled and reinstalled the Spotzee app in Shopify.
-- The integration reports missing scopes.
-- The connecting Shopify user's permissions changed.
+About 48 hours after an uninstall, Shopify asks Spotzee to erase the store's shopper data. Spotzee then:
 
-**How:**
+- Deletes every contact that exists only because of this store, with its events and back-in-stock sign-ups.
+- Removes the Shopify fields, orders and Shopify events from contacts that also came from another source, and keeps the rest of those contacts.
+- Deletes the customer list Spotzee created for the store. A list you chose yourself is kept.
 
-<Steps>
-<Step title="Open the store card menu">
-Use the card menu and pick **Reconnect**.
-</Step>
+Your organisation, projects, campaigns and templates stay. If you install the app again before the erasure, nothing is erased.
 
-<Step title="Re-approve on Shopify">
-You're sent through the same OAuth flow as the initial connect. Re-approve permissions on Shopify.
-</Step>
+### Install again
 
-<Step title="Land back in Spotzee">
-On approval, the store flips back to **Connected** (green) and syncs resume.
-</Step>
-</Steps>
+Install Spotzee from Shopify again and open the app. If you belong to the store's old organisation, the store reconnects to its old project. Accounts billed through Shopify choose a plan again.
+
+## Shoppers' privacy requests
+
+Shopify passes on privacy requests from your shoppers, and Spotzee acts on each one:
+
+- **A shopper asks for their data.** Spotzee exports the shopper's profile, orders, checkouts and events and emails the organisation's owners a download link. The link works for 7 days, then the file is deleted. Send the file to the shopper.
+- **A shopper asks to be erased.** Spotzee deletes their orders and checkouts, including guest orders. A contact that exists only because of Shopify is deleted with its events and back-in-stock sign-ups. A contact that also came from another source loses its Shopify fields, orders and Shopify events and keeps the rest.
 
 ## Picking the right action
 
-A simple decision tree:
-
-- **Want to stop syncing temporarily?** Disconnect. Reversible.
-- **Want to fix an OAuth or scope issue?** Reconnect. No data loss.
-- **Want to permanently remove the integration and its Shopify-specific data?** Delete. Irreversible.
-
-When in doubt, disconnect. You can always come back.
+- **Stop syncing for a while?** Disconnect.
+- **Fix lapsed access?** Reconnect.
+- **Remove one store's Shopify records and keep using the app?** Delete.
+- **Stop using Spotzee on this store?** Uninstall.
 
 ## Next steps
 
 <Columns cols={2}>
 <Card title="Sync operations" icon="chart-line" href="/guides/shopify/sync-operations">
-Status badges, retries, and re-syncs.
+Status badges, retries and re-syncs.
 </Card>
 
-<Card title="Store details" icon="store" href="/guides/shopify/store-details">
-The five-item readiness checklist.
+<Card title="Plans and billing" icon="credit-card" href="/guides/shopify/billing">
+What uninstalling does to a plan billed through Shopify.
 </Card>
 
-<Card title="Connect a store" icon="link" href="/guides/shopify/connect">
-The OAuth flow used by both initial connect and reconnect.
+<Card title="Install and connect" icon="link" href="/guides/shopify/connect">
+Install the app again and reconnect your account.
 </Card>
 
 <Card title="Troubleshoot" icon="life-ring" href="/guides/shopify/troubleshoot">

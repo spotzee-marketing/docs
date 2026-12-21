@@ -57,7 +57,18 @@ Every Shopify event Spotzee fires can be the entry trigger on a journey. Six cat
 
 | Event | Fires when |
 |---|---|
-| `shopify_back_in_stock` | A previously unavailable product returns to stock for a subscribed customer |
+| `shopify_back_in_stock` | A sold-out variant returns to stock, once for each shopper who signed up with the [Notify me block](/guides/shopify/storefront#the-notify-me-block) |
+
+### Storefront events
+
+These fire for signed-in shoppers who have given analytics and marketing consent. See [Browsing events](/guides/shopify/storefront#browsing-events).
+
+| Event | Fires when |
+|---|---|
+| `shopify_product_viewed` | A signed-in shopper views a product |
+| `shopify_collection_viewed` | A signed-in shopper views a collection |
+| `shopify_search_submitted` | A signed-in shopper searches the store |
+| `shopify_added_to_cart` | A signed-in shopper adds a product to the cart |
 
 ## Build an abandoned cart recovery journey
 

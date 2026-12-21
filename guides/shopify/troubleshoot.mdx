@@ -1,55 +1,47 @@
 ---
 title: "Troubleshoot Shopify sync"
-description: "Diagnose Shopify connection failures, domain validation errors, stuck syncs, missing data, and reconnect-required statuses."
-keywords: ["shopify", "troubleshooting", "errors", "oauth", "sync", "connection"]
+description: "Diagnose install and account problems, reconnect-required statuses, stuck syncs, missing data, and storefront events or sign-ups that don't arrive."
+keywords: ["shopify", "troubleshooting", "errors", "install", "sync", "connection"]
 ---
 
-Shopify integration issues mostly fall into two buckets: connection problems (OAuth, domain validation, scopes) and sync problems (stuck entities, missing data, failed retries). This page works through both.
+Shopify integration issues mostly fall into three groups: install and account problems, sync problems, and storefront problems. This page works through each.
 
-## Connection issues
+## Install and account issues
 
-### OAuth fails during install
+### Spotzee asks you to open it from Shopify admin
 
-**Symptoms.** Connection fails after redirecting to Shopify, or you land back in Spotzee without a success message.
+The page says "Open Spotzee from your Shopify admin." Spotzee was opened outside Shopify admin. Open **Apps** → **Spotzee** in Shopify admin instead.
 
-| Cause | Fix |
+### "Only the store owner can set up Spotzee for this store"
+
+Only the store owner can create or connect the account. Ask the store owner to open Spotzee in Shopify admin and choose **Create account** or **Connect existing account**. Once that's done, staff see the store's status and sign in to Spotzee with their own login.
+
+### Create account fails
+
+| Message | Fix |
 |---|---|
-| No admin access to the Shopify store | Ask the store owner to connect, or get admin permissions |
-| Browser blocking popups or redirects | Allow popups from Spotzee and try incognito mode |
-| Permissions denied on the Shopify install page | Retry the connection and choose **Install app** when prompted |
-| Network timeout during OAuth | Check your internet connection and try again |
+| "A Spotzee account already uses your email address. Use Connect existing account instead." | Choose **Connect existing account** and sign in with that account. |
+| "Verify your email address in Shopify, then try again." | Verify the email address on your Shopify account, then choose **Create account** again. |
+| "Too many attempts. Try again in an hour." | Wait an hour, then try again. |
+| "Spotzee could not create your account. Try again." | Choose **Create account** again. |
 
-### Domain validation errors
+### Connect existing account fails
 
-These show up in the **Connect Shopify store** drawer before you reach Shopify.
+| Message | Fix |
+|---|---|
+| "This link has expired or was already used." | The link works once, for 10 minutes. Open Spotzee in Shopify admin and choose **Connect existing account** again. |
+| "You are not an editor in any project in this organisation." | Ask an organisation admin for the editor role on a project, or switch to another organisation. |
+| "This store is already connected to a Spotzee project." | Disconnect the store from that project first. See [One project per store](/guides/shopify/connect#one-project-per-store). |
 
-| Error | Cause | Fix |
-|---|---|---|
-| "Store domain is required" | Field empty | Enter your store name |
-| "Invalid store domain format" | Doesn't match a valid `myshopify.com` domain | Use just the store name (`mystore`) or full domain (`mystore.myshopify.com`) |
-| "Store name must be at least 4 characters" | Too short | Shopify store names are 4 or more characters |
-| "Store name cannot exceed 60 characters" | Too long | Re-check the entered value |
-| "Store name cannot start or end with a hyphen" | Invalid hyphen placement | Remove leading or trailing hyphens |
+### Reconnect required
 
-### "Already connected to another project"
+The store card shows **Reconnect required**, or Shopify admin shows **Reconnect your store**. Spotzee's access to the store has lapsed or the store was disconnected.
 
-A single Shopify store can only connect to one Spotzee project at a time. If you see this:
+**Fix.** See [Reconnect](/guides/shopify/disconnect#reconnect). Sync settings, the customer list and history are kept.
 
-1. Find which project currently has the store connected.
-2. Disconnect the store from that project first.
-3. Then connect it to the new project.
+### "Your Spotzee plan is unpaid"
 
-### Reconnect required (amber badge)
-
-The integration's status is **Reconnect required**.
-
-Common causes:
-
-- The Spotzee app was uninstalled and reinstalled in Shopify.
-- Shopify revoked the app's access tokens.
-- The granted scopes no longer match the integration's requirements.
-
-**Fix.** Open the store card menu and choose **Reconnect**. Re-approve permissions on Shopify. Sync settings, customer list, and history are preserved.
+Sending and sync are paused until a plan is active. Choose **Choose a plan** in Shopify admin. See [When the plan is unpaid](/guides/shopify/billing#when-the-plan-is-unpaid).
 
 ## Sync issues
 
@@ -79,7 +71,7 @@ Pick **Retry** next to the failed entity in sync settings.
 </Step>
 
 <Step title="If it fails again, run a health check">
-Use **Check health** from the store card menu. A health-check failure points at the underlying cause (OAuth, scopes, API).
+Use **Check health** from the store card menu. A health-check failure points at the underlying cause (access, scopes, API).
 </Step>
 
 <Step title="If health checks pass, run a full Re-sync">
@@ -115,11 +107,10 @@ The store card shows **Error** status and the readiness checklist has one or mor
 
 | Failed item | Fix |
 |---|---|
-| OAuth not connected | App was uninstalled or token was revoked. Reconnect from the card menu. |
-| Token expired | Reconnect to refresh credentials. |
-| Missing scopes | Reconnect to re-approve the full scope set. |
-| API credentials invalid | Reconnect. |
-| Initial sync incomplete | Open sync settings and run the initial sync. |
+| OAuth connected | Spotzee's access to the store lapsed or the app was uninstalled. [Reconnect](/guides/shopify/disconnect#reconnect), or install the app again. |
+| All scopes granted | Open the app in Shopify admin and approve the permissions Shopify shows. |
+| API credentials valid | [Reconnect](/guides/shopify/disconnect#reconnect). |
+| Initial sync complete | Open sync settings and choose **Start initial sync** if the first sync hasn't started. |
 
 After fixing, run **Check health** again to confirm.
 
@@ -129,20 +120,37 @@ After fixing, run **Check health** again to confirm.
 
 **Check.**
 
-- The integration's status badge. **Disconnected** or **Reconnect required** stops webhook delivery. Reconnect.
-- The OAuth scopes still grant the webhook subscriptions Spotzee installed. Reconnect if scopes changed.
-- The webhook delivery logs in Shopify (Settings → Notifications → Webhooks). Failed deliveries show retry status there.
+- The integration's status badge. **Disconnected** or **Reconnect required** stops updates. [Reconnect](/guides/shopify/disconnect#reconnect).
+- The plan. An unpaid plan pauses sync. See [When the plan is unpaid](/guides/shopify/billing#when-the-plan-is-unpaid).
 
-If Shopify shows successful webhook delivery but Spotzee doesn't reflect the data, run a manual re-sync to reconcile.
+If the status is **Connected** and the plan is active but data is still missing, run a **Re-sync** to catch up.
+
+## Storefront issues
+
+### Browsing events don't arrive
+
+Spotzee records browsing events only for signed-in shoppers who have given analytics and marketing consent, and only on a profile the customer sync already created. Check that:
+
+- The shopper is signed in to their customer account.
+- The shopper appears as a contact in Spotzee.
+- The store shows **Connected** and the plan is active.
+
+See [Which shoppers are recorded](/guides/shopify/storefront#which-shoppers-are-recorded).
+
+### The Notify me block doesn't show
+
+- The block shows only for sold-out variants. Select a sold-out variant on the product page.
+- The store must be linked to Spotzee. In the theme editor an unlinked store shows "Notify me appears once this store is linked to Spotzee."
+- The block must be saved in the theme editor. Check that **Add the Notify me block to product pages** shows **Done** in Shopify admin.
 
 ## Still stuck
 
 If you've worked through the patterns above and the integration still won't behave:
 
 - Read the most recent failure detail in the **Store details** drawer.
-- Try **Reconnect** to refresh OAuth credentials.
-- Pause the integration via **Disconnect** to stop retry storms while you investigate, then reconnect once the underlying cause is fixed.
-- Before deleting an integration, review what [Disconnect, delete, reconnect](/guides/shopify/disconnect) removes. Delete is irreversible.
+- Try [Reconnect](/guides/shopify/disconnect#reconnect).
+- Pause the integration with **Disconnect** while you investigate, then reconnect once the cause is fixed.
+- Before deleting an integration, review what [Delete](/guides/shopify/disconnect#delete) removes. Delete can't be undone.
 
 ## Next steps
 
@@ -155,11 +163,11 @@ Statuses, retries, and the re-sync flow.
 The five-item readiness checklist.
 </Card>
 
-<Card title="Disconnect, delete, reconnect" icon="plug-circle-xmark" href="/guides/shopify/disconnect">
-The three actions and what each does to your data.
+<Card title="Disconnect and uninstall" icon="plug-circle-xmark" href="/guides/shopify/disconnect">
+The four actions and what each does to your data.
 </Card>
 
-<Card title="Connect a store" icon="link" href="/guides/shopify/connect">
-The OAuth flow used by reconnect.
+<Card title="Install and connect" icon="link" href="/guides/shopify/connect">
+Install the app and create or connect your account.
 </Card>
 </Columns>

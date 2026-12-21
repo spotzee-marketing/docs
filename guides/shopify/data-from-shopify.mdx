@@ -56,7 +56,7 @@ Catalogue sync is read-only: Spotzee never modifies your product data.
 
 Two mechanisms keep data current:
 
-- **Initial sync** runs once after you finish setup. Bulk import of every existing record.
+- **Initial sync** runs once, on its own, after the store is linked. Bulk import of every existing record.
 - **Real-time webhooks** fire from Shopify whenever something changes (customer updated, order placed, consent toggled). Spotzee receives the webhook and updates the corresponding record within seconds.
 
 You don't need to schedule re-syncs. The webhook stream keeps everything current. Run a manual re-sync only when you suspect divergence (after a connection issue, after changing sync settings).
@@ -78,7 +78,7 @@ The four optional toggles that push data from Spotzee back to your store.
 </Card>
 
 <Card title="Sync settings" icon="gear" href="/guides/shopify/sync-settings">
-Configure toggles and start the initial sync.
+Configure what flows in and out, and check the initial sync.
 </Card>
 
 <Card title="Journeys and segments" icon="route" href="/guides/shopify/journeys-and-segments">

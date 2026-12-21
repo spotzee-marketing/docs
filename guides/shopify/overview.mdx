@@ -1,56 +1,78 @@
 ---
 title: "Shopify overview"
-description: "Sync customers, orders, products, and consent from Shopify into Spotzee, optionally push profile and engagement data back, and personalise journeys with purchase data."
-keywords: ["shopify", "integration", "ecommerce", "sync", "overview"]
+description: "Install Spotzee from Shopify, create or connect an account inside Shopify admin, sync customers, orders and products, and send campaigns and journeys on purchase and browsing data."
+keywords: ["shopify", "integration", "ecommerce", "shopify app", "sync", "overview"]
 ---
 
-The Shopify integration moves data both ways between your Shopify store and Spotzee. It pulls customers, consent, orders, products, and collections in. It can push profile completions, subscription state, and engagement back. Most flows are real-time via webhooks; bulk imports cover the initial pull and any on-demand re-syncs.
+Spotzee is a Shopify app. You install it from Shopify, and it opens inside Shopify admin. From there the store owner creates a Spotzee account or connects one they already have. Spotzee then syncs your customers, consent, orders and products. You build campaigns and journeys on app.spotzee.com, and Shopify admin shows the store's status, plan and setup steps.
 
 <Info>
-The Shopify integration runs at the project level. Setup requires the project `admin` role. Connecting needs admin access on the Shopify store side.
+Only the Shopify store owner can create or connect the account. Nobody types a store name or shop domain: Shopify tells Spotzee which store is installing.
 </Info>
 
 ## What the integration does
 
-Two halves work together:
+- **Syncs from Shopify into Spotzee.** Customers, email and SMS consent, orders, checkouts, products and collections arrive in Spotzee so you can segment, personalise and trigger journeys. The first sync starts on its own once the store is linked and the account has a plan or free trial. After that, changes arrive in real time.
+- **Syncs back into Shopify, if you choose.** Profile fields, subscription state and engagement metrics can flow back to Shopify customer records. Each of these is off until you turn it on.
+- **Fires Shopify events.** 23 event types, from an order placed or a checkout abandoned to a product viewed on your storefront, are available as journey triggers.
+- **Calculates RFM segments and lifetime value** for every Shopify customer, as properties you can segment and personalise on.
+- **Adds storefront features.** Browsing events from signed-in shoppers, and a **Notify me** block that signs shoppers up for an email when a sold-out product is back.
 
-- **Sync from Shopify into Spotzee** moves your customer base and commerce activity into Spotzee so you can segment, personalise, and trigger journeys against it. Five categories sync, all on by default.
-- **Sync back into Shopify** keeps your store's customer fields, subscription consent, and engagement metafields aligned with what's happening in Spotzee. Four toggles, all off by default. Opt in to each one.
+## The app inside Shopify admin
 
-Beyond raw data sync, the integration:
+Open **Apps** → **Spotzee** in Shopify admin to see:
 
-- Fires 19 event types into Spotzee whenever something changes in Shopify (customer created, order placed, checkout abandoned, fulfilment shipped, and so on). These are journey triggers.
-- Calculates RFM segments and lifetime-value metrics for every Shopify customer automatically. These land as user properties you can segment and personalise on.
-- Detects eligible abandoned checkouts in a periodic check after 60–75 minutes of inactivity and fires a `shopify_checkout_abandoned` event for recovery journeys.
+- **Connection**: whether the store is connected, sync progress, and how many customers, orders and products have synced.
+- **Plan**: your plan, and the trial days left during a trial.
+- **Setup**: a checklist of the steps left to do.
+- **Open Spotzee**: signs the store owner in to app.spotzee.com in one click.
+
+The page follows your Shopify admin language in English, Spanish or Chinese, and shows English for any other language.
+
+## Who pays where
+
+How you pay depends on how your Spotzee account started:
+
+- **Accounts created from Shopify** pay through Shopify, on your Shopify invoice. See [Plans and billing through Shopify](/guides/shopify/billing).
+- **Accounts that already existed** keep paying Spotzee directly when they connect a store. See [Billing and usage](/guides/billing-and-usage).
 
 ## Multi-store
 
-You can connect more than one Shopify store per project. Each store gets its own integration card, sync settings, customer list, and statuses. One restriction: a single Shopify store can only connect to one Spotzee project at a time.
+You can connect more than one Shopify store to a project. Each store has its own card on the **Integrations** page, with its own sync settings, customer list and status. A Shopify store connects to one Spotzee project at a time.
 
 ## Setup at a glance
 
-Bringing the integration live takes four steps:
+<Steps>
+<Step title="Install">
+Install the Spotzee app from Shopify and approve the permissions it asks for.
+</Step>
 
-1. **Connect** your store via OAuth.
-2. **Configure sync settings** to pick what flows in, what (if anything) flows back, and which Spotzee customer list new customers land on.
-3. **Run the initial sync** to pull existing data.
-4. **Operate** through the store card: trigger health checks, run re-syncs, or pause via disconnect.
+<Step title="Create or connect an account">
+In Shopify admin, the store owner chooses **Create account** or **Connect existing account**.
+</Step>
 
-Once the initial sync completes, real-time webhooks keep your data current automatically. No polling, no manual refreshes.
+<Step title="Choose a plan">
+Accounts created from Shopify choose a plan on Shopify's plan page. A 14-day free trial comes first. The first sync starts once the account has a plan or trial.
+</Step>
+
+<Step title="Add the Notify me block">
+Optional. Add the block to product pages from the setup checklist.
+</Step>
+</Steps>
 
 ## Next steps
 
 <Columns cols={2}>
-<Card title="Connect a store" icon="link" href="/guides/shopify/connect">
-OAuth flow, single and multi-store setup.
+<Card title="Install and connect" icon="link" href="/guides/shopify/connect">
+Install the app, then create or connect your Spotzee account.
 </Card>
 
-<Card title="What gets synced" icon="arrow-down" href="/guides/shopify/data-from-shopify">
-The five categories of data flowing from Shopify into Spotzee.
+<Card title="Plans and billing" icon="credit-card" href="/guides/shopify/billing">
+Plans, the free trial and usage for accounts billed through Shopify.
 </Card>
 
-<Card title="Sync settings" icon="gear" href="/guides/shopify/sync-settings">
-Configure toggles, customer list, and start the initial sync.
+<Card title="Storefront events and Notify me" icon="store" href="/guides/shopify/storefront">
+Browsing events from signed-in shoppers and back-in-stock sign-ups.
 </Card>
 
 <Card title="Journeys and segments" icon="route" href="/guides/shopify/journeys-and-segments">
