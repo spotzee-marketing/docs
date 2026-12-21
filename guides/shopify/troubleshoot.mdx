@@ -4,7 +4,7 @@ description: "Diagnose install and account problems, reconnect-required statuses
 keywords: ["shopify", "troubleshooting", "errors", "install", "sync", "connection"]
 ---
 
-Shopify integration issues mostly fall into three groups: install and account problems, sync problems, and storefront problems. This page works through each.
+Shopify integration problems are typically one of three groups: install and account problems, sync problems and storefront problems. We'll cover each here.
 
 ## Install and account issues
 
@@ -14,7 +14,7 @@ The page says "Open Spotzee from your Shopify admin." Spotzee was opened outside
 
 ### "Only the store owner can set up Spotzee for this store"
 
-Only the store owner can create or connect the account. Ask the store owner to open Spotzee in Shopify admin and choose **Create account** or **Connect existing account**. Once that's done, staff see the store's status and sign in to Spotzee with their own login.
+Only the store owner can create or connect the account. Have the store owner open Spotzee in Shopify admin. Then click **Create account** or **Connect existing account**. Then staff can see the store status and log into Spotzee with their own login.
 
 ### Create account fails
 
@@ -37,11 +37,11 @@ Only the store owner can create or connect the account. Ask the store owner to o
 
 The store card shows **Reconnect required**, or Shopify admin shows **Reconnect your store**. Spotzee's access to the store has lapsed or the store was disconnected.
 
-**Fix.** See [Reconnect](/guides/shopify/disconnect#reconnect). Sync settings, the customer list and history are kept.
+**Fix.** See [Reconnect](/guides/shopify/disconnect#reconnect). Sync settings, customer list and history are preserved.
 
 ### "Your Spotzee plan is unpaid"
 
-Sending and sync are paused until a plan is active. Choose **Choose a plan** in Shopify admin. See [When the plan is unpaid](/guides/shopify/billing#when-the-plan-is-unpaid).
+Sending and sync are paused until you have an active plan. In Shopify admin, click **Choose a plan**. See [When the plan is unpaid](/guides/shopify/billing#when-the-plan-is-unpaid).
 
 ## Sync issues
 
@@ -71,7 +71,7 @@ Pick **Retry** next to the failed entity in sync settings.
 </Step>
 
 <Step title="If it fails again, run a health check">
-Use **Check health** from the store card menu. A health-check failure points at the underlying cause (access, scopes, API).
+Click **Check health** from the store card menu. If the health check fails, it points to the root problem (access, scopes, API).
 </Step>
 
 <Step title="If health checks pass, run a full Re-sync">
@@ -123,13 +123,13 @@ After fixing, run **Check health** again to confirm.
 - The integration's status badge. **Disconnected** or **Reconnect required** stops updates. [Reconnect](/guides/shopify/disconnect#reconnect).
 - The plan. An unpaid plan pauses sync. See [When the plan is unpaid](/guides/shopify/billing#when-the-plan-is-unpaid).
 
-If the status is **Connected** and the plan is active but data is still missing, run a **Re-sync** to catch up.
+If the status is **Connected** and you have an active plan but still no data, you can do a **Re-sync** to update.
 
 ## Storefront issues
 
 ### Browsing events don't arrive
 
-Spotzee records browsing events only for signed-in shoppers who have given analytics and marketing consent, and only on a profile the customer sync already created. Check that:
+Spotzee only logs browsing events for signed-in shoppers who have consented to analytics and marketing, and only on a profile already created by customer sync. Make sure:
 
 - The shopper is signed in to their customer account.
 - The shopper appears as a contact in Spotzee.
@@ -164,7 +164,7 @@ The five-item readiness checklist.
 </Card>
 
 <Card title="Disconnect and uninstall" icon="plug-circle-xmark" href="/guides/shopify/disconnect">
-The four actions and what each does to your data.
+The four actions and what they do to your data.
 </Card>
 
 <Card title="Install and connect" icon="link" href="/guides/shopify/connect">

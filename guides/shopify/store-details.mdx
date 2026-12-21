@@ -30,11 +30,11 @@ Find the store card and use the card menu to pick **View details**.
 | **Country** | Where the store is registered |
 | **Created** | When the Spotzee integration was first connected |
 
-This information comes from Shopify when the store is installed. It refreshes on every health check.
+This information is provided by Shopify during installation. It is updated with each health check.
 
 ## Granted scopes
 
-The drawer lists every permission (scope) Spotzee holds for the store. Spotzee asks for these ten, and no others:
+This drawer displays all permissions (scopes) that Spotzee has for the store. Spotzee requests these 10 permissions, and no others:
 
 | Scope | Used for |
 |---|---|
@@ -45,11 +45,11 @@ The drawer lists every permission (scope) Spotzee holds for the store. Spotzee a
 | `write_pixels`, `read_customer_events` | Browsing events from your storefront |
 | `read_themes` | Checking whether the Notify me block is on your product pages |
 
-If a scope is missing, open the app in Shopify admin and approve the permissions Shopify shows.
+If you don't see a scope, go to your app in Shopify admin and accept the permissions that Shopify displays.
 
 ## Store readiness checklist
 
-The **Store Readiness** section is the integration's health checklist. Four items, each pass or fail:
+**Store Readiness** is the health check for your integration. There are 4 things to check, each pass or fail:
 
 | Check | Verifies |
 |---|---|
@@ -58,7 +58,7 @@ The **Store Readiness** section is the integration's health checklist. Four item
 | **API credentials valid** | A test call to Shopify succeeds |
 | **Initial sync complete** | At least one full sync has finished successfully |
 
-A healthy integration has all four items checked. Any failure flips the integration's status badge to **Error** and points you at what to fix.
+A healthy integration will have all 4 of these things checked. If any of them fail, then the status badge on your integration will change to **Error**. It will tell you what needs to be fixed.
 
 ### Last checked timestamp
 

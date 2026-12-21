@@ -18,42 +18,42 @@ Browsing events start on their own when you link the store. You don't edit your 
 | `shopify_search_submitted` | Searches the store |
 | `shopify_added_to_cart` | Adds a product to the cart |
 
-Each event lands on the shopper's existing Spotzee profile, the same profile the customer sync created.
+The events will be added to the shopper's existing Spotzee profile, the same profile that was created by your customer sync.
 
 ### Which shoppers are recorded
 
-Spotzee records events only for shoppers signed in to their customer account on your store. It records nothing, and creates no profile, when:
+Spotzee only tracks events for shoppers who are signed in to their customer account on your store. Spotzee won't track anything or create a profile if:
 
 - The shopper isn't signed in.
 - The shopper hasn't given analytics and marketing consent.
 - The shopper has no synced Spotzee profile yet.
 
-Spotzee accepts up to 3,000 browsing events per store per minute. Events beyond that are refused until the minute is up.
+Spotzee can handle up to 3,000 browsing events per store per minute. Any more than that will be rejected until the minute is over.
 
 ## The Notify me block
 
-The block shows a sign-up form on product pages when the selected variant is sold out. Shoppers enter an email address and get an email when the variant is back. Signed-in shoppers find their email address filled in.
+The block will display a sign-up form on product pages if the selected variant is sold out. The shopper can enter their email address. They will receive an email when the variant is available again. If the shopper is signed in, their email address will be pre-filled.
 
 ### Add the block
 
 <Steps>
 <Step title="Open the setup checklist">
-In Shopify admin, open **Apps** → **Spotzee**. Under **Setup**, find **Add the Notify me block to product pages**.
+Go to **Apps** → **Spotzee** in Shopify admin. In the **Setup** section, look for **Add the Notify me block to product pages**.
 </Step>
 
 <Step title="Open the theme editor">
-Choose **Add in theme editor**. Shopify's theme editor opens on your product template with the block already in place.
+Click on **Add in theme editor**. This will take you to Shopify's theme editor on your product template. It will have the block added.
 </Step>
 
 <Step title="Save">
-Select **Save** in the theme editor. The checklist item changes to **Done**.
+Click **Save** in the theme editor. The checklist item will now show **Done**.
 </Step>
 </Steps>
 
-You can move the block or change its **Heading**, **Button label**, **Text colour**, **Button colour** and **Button text colour** in the theme editor. The block appears on product templates only, and only for sold-out variants.
+You can reposition the block or change the **Heading**, **Button label**, **Text colour**, **Button colour** and **Button text colour** in the theme editor. The block will only show up on product templates, and only for sold-out variants.
 
 <Note>
-The block shows nothing until the store is linked to Spotzee. In the theme editor it says: "Notify me appears once this store is linked to Spotzee. Open the Spotzee app in your Shopify admin to finish setup."
+Until you link the store to Spotzee, the block will not display anything. In the theme editor, it will say: "Notify me appears once this store is linked to Spotzee. Open the Spotzee app in your Shopify admin to finish setup."
 </Note>
 
 ### What shoppers see
@@ -62,28 +62,28 @@ The block shows nothing until the store is linked to Spotzee. In the theme edito
 - After signing up: "You're on the list. We'll email you when it's back in stock."
 - When too many shoppers sign up at once: "Too many sign-ups right now. Try again in a minute."
 
-A shopper without a Spotzee profile gets a new contact, subscribed only to back-in-stock email. New contacts count towards your plan's contact limit. Spotzee accepts up to 600 sign-ups per store per minute, and 10 per minute from one shopper's connection.
+If the shopper doesn't have a Spotzee profile, you'll get a new contact. The only subscription is for back-in-stock emails. New contacts will count towards your plan contact limit. Spotzee can handle up to 600 sign-ups per minute per store, and up to 10 per minute from a shopper's connection.
 
 ### Send the back-in-stock email
 
-When a variant someone signed up for is back in stock, Spotzee fires `shopify_back_in_stock` for each shopper who signed up. Build a journey that starts on that event and sends the email. See [Journeys and segments](/guides/shopify/journeys-and-segments).
+When a variant that was signed up for is back in stock, Spotzee will trigger `shopify_back_in_stock` for each shopper that signed up. Create a journey that begins with this event and sends the email. See [Journeys and segments](/guides/shopify/journeys-and-segments).
 
 ## Next steps
 
 <Columns cols={2}>
 <Card title="Journeys and segments" icon="route" href="/guides/shopify/journeys-and-segments">
-Build journeys on browsing and back-in-stock events.
+Create journeys based on browsing and back-in-stock events.
 </Card>
 
 <Card title="What syncs from Shopify" icon="arrow-down" href="/guides/shopify/data-from-shopify">
-The customer profiles these events land on.
+These events will be on the customer profiles.
 </Card>
 
 <Card title="Install and connect" icon="link" href="/guides/shopify/connect">
-Link the store so the events and the block start working.
+Connect your store to get events and the block working.
 </Card>
 
 <Card title="Troubleshoot" icon="life-ring" href="/guides/shopify/troubleshoot">
-What to check when events or sign-ups don't arrive.
+What to check if you're not getting events or sign-ups.
 </Card>
 </Columns>
