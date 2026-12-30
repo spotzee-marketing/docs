@@ -7,6 +7,13 @@ rss: true
 
 The Spotzee API uses date-based versions. Pin a version with the `Spotzee-Version` request header. See [API versioning](/guides/api-versioning) for the full pinning model.
 
+<Update id="campaign-list-required" label="1 January 2027" tags={["Bug fixes"]} rss={{ title: "Saving a draft campaign's send time no longer launches it" }}>
+  ## Bug fixes
+
+Changing the send time of a draft campaign that already had one could launch it. It now only saves the new time. A campaign with no list can no longer be scheduled: you are asked to select at least one list first.
+
+</Update>
+
 <Update id="list-upload-errors" label="20 December 2026" tags={["Bug fixes"]} rss={{ title: "List upload errors say what is wrong with the file" }}>
   ## Bug fixes
 
