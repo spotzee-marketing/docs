@@ -12,7 +12,7 @@ The Spotzee API uses date-based versions. Pin a version with the `Spotzee-Versio
 
 Aborting a campaign now always stops it. Before, an abort request that included a send time, or that arrived while the campaign was still loading or being rescheduled, could start the campaign again.
 
-Updating a scheduled or running campaign through the API with the send time it already has no longer reschedules it. A new send time still does.
+Updating a scheduled or running campaign through the API with the send time it already has no longer reschedules it. A new send time still does, and so does a change to its lists, subscription or timezone setting sent with the same time.
 
 If you remove every list from a campaign while it is being rescheduled, it now ends as aborted instead of staying in loading. Select a list and schedule it again.
 
