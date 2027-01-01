@@ -15,7 +15,7 @@ The foundation. Without it you have no audience.
 Fields imported per customer:
 
 - First name, last name, email, phone.
-- Default address (street, city, province, country, postcode).
+- Default address: city, province, country and postcode. Street lines are not imported.
 - Customer tags from Shopify.
 - Shopify customer ID (used as the external identifier in Spotzee).
 
@@ -68,7 +68,7 @@ A few things Spotzee deliberately doesn't pull:
 - **Order line items as separate Spotzee records.** They're carried inside the `shopify_order_placed` event payload and the `shopify_ordered_product` per-line-item event, but they don't become standalone records.
 - **Inventory levels.** Catalogue sync is for personalisation, not inventory management.
 - **Pricing rules and promotions.** Discount codes appear on order events but the rules behind them aren't synced.
-- **Storefront customer activity** beyond checkouts. Page views and product views don't flow in.
+- **Browsing by shoppers who aren't signed in.** Spotzee records browsing events only for signed-in shoppers who have consented. See [Which shoppers are recorded](/guides/shopify/storefront#which-shoppers-are-recorded).
 
 ## Next steps
 

@@ -4,7 +4,7 @@ description: "View Shopify store metadata, granted scopes, and the four-item rea
 keywords: ["shopify", "store-details", "readiness", "health", "scopes"]
 ---
 
-The Store Details drawer is the at-a-glance health view for a connected Shopify store. Open it from the store card menu. Three sections: store information, granted permissions, and the readiness checklist.
+The Store Details drawer is the at-a-glance health view for a connected Shopify store. Open it from the store card menu. Two sections: store information and the readiness checklist.
 
 ## Open store details
 
@@ -22,19 +22,19 @@ Find the store card and use the card menu to pick **View details**.
 
 | Field | What it shows |
 |---|---|
-| **Store domain** | The `<store>.myshopify.com` domain |
 | **Email** | The store's contact email from Shopify |
-| **Custom domain** | Your store's primary custom domain if configured |
-| **Plan** | The Shopify plan tier the store is on |
+| **Domain** | The `<store>.myshopify.com` domain |
 | **Currency** | Default currency for the store |
+| **Timezone** | The store's timezone |
 | **Country** | Where the store is registered |
-| **Created** | When the Spotzee integration was first connected |
+| **Plan** | The Shopify plan tier the store is on |
+| **Connected** | When the store was connected to Spotzee |
 
-This information is provided by Shopify during installation. It is updated with each health check.
+This information comes from Shopify when the store is connected.
 
-## Granted scopes
+## Permissions Spotzee asks for
 
-This drawer displays all permissions (scopes) that Spotzee has for the store. Spotzee requests these 10 permissions, and no others:
+Shopify shows these permissions (scopes) when you install the app. Spotzee requests these 10, and no others:
 
 | Scope | Used for |
 |---|---|
@@ -45,7 +45,7 @@ This drawer displays all permissions (scopes) that Spotzee has for the store. Sp
 | `write_pixels`, `read_customer_events` | Browsing events from your storefront |
 | `read_themes` | Checking whether the Notify me block is on your product pages |
 
-If you don't see a scope, go to your app in Shopify admin and accept the permissions that Shopify displays.
+**All scopes granted** in the readiness checklist tells you whether all 10 are approved. If it fails, open the app in Shopify admin and approve the permissions Shopify shows.
 
 ## Store readiness checklist
 
@@ -58,7 +58,7 @@ If you don't see a scope, go to your app in Shopify admin and accept the permiss
 | **API credentials valid** | A test call to Shopify succeeds |
 | **Initial sync complete** | At least one full sync has finished successfully |
 
-A healthy integration will have all 4 of these things checked. If any of them fail, then the status badge on your integration will change to **Error**. It will tell you what needs to be fixed.
+A healthy integration will have all 4 of these things checked. If the scopes or API check fails, then the status badge on your integration will change to **Error**. The checklist will tell you what needs to be fixed.
 
 ### Last checked timestamp
 
