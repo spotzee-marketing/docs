@@ -1,92 +1,136 @@
 ---
-title: "Connect a Shopify store"
-description: "OAuth your Shopify store into Spotzee, connect more than one store, and understand what each store carries on its own."
-keywords: ["shopify", "connect", "oauth", "multi-store", "setup"]
+title: "Install Spotzee and connect your account"
+sidebarTitle: "Install and connect"
+description: "Install the Spotzee app from Shopify, create a Spotzee account in one click or connect one you already have, and connect more stores."
+keywords: ["shopify", "install", "connect", "create account", "shopify app store", "multi-store"]
 ---
 
-Connecting takes about two minutes. Spotzee uses OAuth, so you don't share API keys or passwords with us. The Shopify side runs the standard install flow you already know.
+You install Spotzee from Shopify like any other Shopify app. Spotzee learns from Shopify which store is installing. You don't need to enter a store name or shop domain. After you grant permissions, Spotzee launches in Shopify admin. The store owner sets up a Spotzee account or connects an existing account.
 
 <Info>
-You'll need admin access to the Shopify store you're connecting. Have your `<store>.myshopify.com` domain handy.
+Account setup or connection is only available to the store owner. Other staff who launch the app before that will see: "Only the store owner can set up Spotzee for this store. Ask the store owner to open Spotzee from Shopify admin."
 </Info>
 
-## Connect your first store
+## Install the app
 
 <Steps>
-<Step title="Open the integration page">
-Inside the project, open **Integrations** and pick **Connect platform**.
+<Step title="Find Spotzee on Shopify">
+Go to Spotzee's listing in the Shopify App Store. Click **Install**.
 </Step>
 
-<Step title="Pick Shopify">
-Choose Shopify from the platform options. The **Connect Shopify store** drawer opens.
+<Step title="Approve permissions">
+Shopify displays Spotzee's required permissions. Review and approve the install.
 </Step>
 
-<Step title="Enter your store domain">
-Type your store name into the **Store domain** field. Just the store name works (`mystore`); the `.myshopify.com` suffix is added automatically. The full domain (`mystore.myshopify.com`) works too.
+<Step title="Spotzee opens in Shopify admin">
+Spotzee launches in Shopify admin from Shopify. You can always launch it again from **Apps** → **Spotzee**.
+</Step>
+</Steps>
+
+The first screen has two options: **Create account** and **Connect existing account**.
+
+## Create a new Spotzee account
+
+Use this if you don't have a Spotzee account yet.
+
+<Steps>
+<Step title="Choose Create account">
+The store owner clicks **Create account**. You see "Creating your account…".
 </Step>
 
-<Step title="Approve permissions on Shopify">
-Choose **Connect**. You're redirected to Shopify to review the permissions Spotzee is requesting. Review them, then choose **Install app** in Shopify.
+<Step title="Spotzee sets up the account">
+Spotzee sets up an organisation and a project for your store. You're the owner. Organisation and project names are your store name. Email and name are from your Shopify account. Timezone is your store's timezone. Language is your admin language.
 </Step>
 
-<Step title="Land back in Spotzee">
-On install, Shopify redirects you to Spotzee. The store appears as a connected integration. The **Sync settings** drawer pops open automatically so you can configure what flows in before any data moves.
+<Step title="Choose a plan">
+Spotzee connects the store to the new project. You see "Your Spotzee plan is unpaid" until you select a plan. You have a **Choose a plan** button. If you created the account from Shopify, you pay through Shopify. All plans have a 14-day free trial. See [Plans and billing through Shopify](/guides/shopify/billing).
+</Step>
+
+<Step title="The first sync starts">
+After you start the plan/trial, Spotzee begins to import customers, orders and products. You can see the sync progress on this page.
+</Step>
+</Steps>
+
+If an account already uses your email address, the page says: "A Spotzee account already uses your email address. Use Connect existing account instead." If Shopify has not verified your email address, verify it in Shopify and try again.
+
+## Connect an existing Spotzee account
+
+Use this if you have an existing Spotzee account. It will not change your billing. We will never change the billing from a Spotzee account (which you pay directly to Spotzee) to Shopify billing.
+
+<Steps>
+<Step title="Choose Connect existing account">
+The store owner selects **Connect existing account**. Spotzee will open in a new browser tab.
+</Step>
+
+<Step title="Sign in">
+If you are not logged in to Spotzee, log in to Spotzee in the new browser tab.
+</Step>
+
+<Step title="Pick a project">
+On the **Connect Shopify store** page, select the project to which you want to import data of the store. Then select **Link store**. You will see only projects to which you have editor or higher access.
+</Step>
+
+<Step title="Go back to Shopify admin">
+Spotzee will show that the store is linked. It will begin the first sync (if you have an active plan in your account). Go back to the Shopify admin tab. It will be updated with the status of the store.
+</Step>
+</Steps>
+
+The link which opens the Spotzee tab is one-time use. It will expire in 10 minutes. If the link is expired or already used, Spotzee will show "This link has expired or was already used." Go to Spotzee from Shopify admin. Select **Connect existing account** again.
+
+## Open Spotzee from Shopify admin
+
+Campaigns, journeys and segments are available on app.spotzee.com. Go to app.spotzee.com by clicking **Open Spotzee** in Shopify admin.
+
+- **The store owner** is signed in at once, with no password or email code.
+- **Other staff** sign in with their own Spotzee login. A staff member without one asks the store owner for an invite. See [Invite teammates](/guides/invite-teammates).
+
+## Connect a store from Spotzee
+
+You can also start from Spotzee:
+
+<Steps>
+<Step title="Open Integrations">
+In the project, go to **Integrations**. Click **Connect store** on the Shopify card.
+</Step>
+
+<Step title="Install on Shopify">
+You will see the Shopify install page. If you have multiple stores, select the store. Grant permissions.
+</Step>
+
+<Step title="Connect the account">
+Spotzee will open in Shopify admin. Click **Connect existing account**. Select the project.
 </Step>
 </Steps>
 
 ## Connect another store
 
-The same flow connects each additional store. Run it once per Shopify store:
-
-<Steps>
-<Step title="Open the integration page again">
-Inside the project, open **Integrations** and pick **Connect platform** again.
-</Step>
-
-<Step title="Enter the new store's domain">
-Type the new store's domain. Different store; different OAuth.
-</Step>
-
-<Step title="Approve and configure">
-Approve on Shopify, then configure sync settings for the new store independently. Each store carries its own customer list, sync toggles, and status.
-</Step>
-</Steps>
-
-The **Integrations** page lists every connected store as a separate card. Spotzee creates a store-specific customer list when the connection succeeds; you can change the assigned list in sync settings.
-
-## How multi-store works
-
-Each connected Shopify store is independent. That means:
+Install Spotzee in each store. Connect it with **Connect existing account**. Each store is separate:
 
 - **Sync settings differ per store.** Store A can sync orders only; Store B can sync everything.
-- **Customer lists differ per store.** Each new connection gets a store-specific list, and each store has its own list assignment.
-- **Statuses differ per store.** Store A might be Active while Store B is in Reconnect Required.
-- **Events differ per store.** A `shopify_order_placed` event carries the originating store identifier so journeys can branch on which store fired the event.
+- **Customer lists differ per store.** Each store gets its own customer list.
+- **Statuses differ per store.** Store A might be **Connected** while Store B shows **Reconnect required**.
+- **Events carry the store.** A `shopify_order_placed` event carries the store it came from, so journeys can branch on it.
 
 ## One project per store
 
-A Shopify store can only connect to one Spotzee project at a time. If you try to connect a store that's already linked to a different project, Spotzee blocks the new connection. Disconnect from the other project first, or pick a different store.
-
-## Reconnecting
-
-When the integration shows **Reconnect required** (amber badge), the OAuth grant has been revoked or the app's required scopes have changed. Open the store card menu and choose **Reconnect**. You're sent through the same install flow on Shopify; the existing sync settings, customer list, and history are preserved.
+A Shopify store connects to only one Spotzee project. If your store is already connected to another project, Spotzee will show "This store is already connected to a Spotzee project." First disconnect it from the other project.
 
 ## Next steps
 
 <Columns cols={2}>
-<Card title="Sync settings" icon="gear" href="/guides/shopify/sync-settings">
-Configure what flows in, what flows back, and which list new customers land on.
+<Card title="Plans and billing" icon="credit-card" href="/guides/shopify/billing">
+Free trial, plans and usage for Shopify-billed accounts.
 </Card>
 
-<Card title="What gets synced" icon="arrow-down" href="/guides/shopify/data-from-shopify">
-The five categories of data flowing from Shopify into Spotzee.
+<Card title="Sync settings" icon="gear" href="/guides/shopify/sync-settings">
+Control what comes in, what goes out and which list new customers get added to.
+</Card>
+
+<Card title="Storefront events and Notify me" icon="store" href="/guides/shopify/storefront">
+Browsing events and the back-in-stock block.
 </Card>
 
 <Card title="Troubleshoot" icon="life-ring" href="/guides/shopify/troubleshoot">
-OAuth and domain-validation errors during connection.
-</Card>
-
-<Card title="Shopify overview" icon="info" href="/guides/shopify/overview">
-What the integration does, end to end.
+What to do if the install or initial sync doesn't complete.
 </Card>
 </Columns>

@@ -1,0 +1,93 @@
+---
+title: "Plans and billing through Shopify"
+sidebarTitle: "Plans and billing"
+description: "Who pays through Shopify and who pays Spotzee directly, the 14-day free trial and its 500-email limit, plan prices, included usage, and what happens when a plan is unpaid."
+keywords: ["shopify", "billing", "shopify billing", "free trial", "plans", "included usage"]
+---
+
+If you created a Spotzee account from Shopify, you pay via Shopify. You select the plan on the plan page in Shopify and you will see the charge on your Shopify invoice. If you paid Spotzee directly before, you will continue to pay Spotzee directly after connecting the store.
+
+## Who pays where
+
+| How the account started | Who bills you | Where you manage the plan |
+|---|---|---|
+| **Create account** in Shopify admin | Shopify, on your Shopify invoice | Shopify's plan page |
+| Signed up on spotzee.com, then connected a store | Spotzee, by card | **Billing** in Spotzee. See [Billing and usage](/guides/billing-and-usage). |
+
+Connecting a store never moves an account from one to the other.
+
+## Plans
+
+| Plan | Monthly price (USD) | Included monthly usage (USD) | Contacts per organisation | Projects |
+|---|---:|---:|---:|---|
+| Lite | \$29 | \$30 | 10,000 | One |
+| Business | \$79 | \$100 | 1,000,000 | Unlimited |
+| Agency | \$279 | \$350 | 10,000,000 | Unlimited |
+
+All plans have a 14-day free trial.
+
+## Choose a plan
+
+<Steps>
+<Step title="Open the plan page">
+In Shopify admin go to **Apps** → **Spotzee** and select **Choose a plan**. In Spotzee go to **Billing** and select **Choose a plan in Shopify**.
+</Step>
+
+<Step title="Pick a plan on Shopify">
+On the plan page in Shopify you will see Lite, Business and Agency plans. Select one and approve.
+</Step>
+
+<Step title="Check your plan">
+You can see your plan and remaining trial days under **Plan** in Shopify admin and on the **Billing** page in Spotzee.
+</Step>
+</Steps>
+
+If you want to change the plan later, select **Change plan** in Shopify admin or **Change plan in Shopify** on the **Billing** page. Spotzee will automatically follow the change. You don't need to contact support or reinstall.
+
+## The free trial
+
+During the 14-day trial you get the full product with two limitations:
+
+- **500 emails in total.** When all 500 have been sent, the next send is refused and nothing goes out. The message says: "Your free trial includes 500 emails, and all of them have been sent. Choose a plan on the plan page to keep sending." Launching an email campaign is refused in the same way.
+- **No usage balance.** Tools that draw on usage, such as the extended API tools, are not available until the first paid billing period.
+
+The trial is managed by Shopify. Shopify will start charging after the trial.
+
+## Included usage
+
+Each paid Shopify billing period adds your plan's included usage once: \$30 on Lite, \$100 on Business and \$350 on Agency. Usage is spent by paid tools only. Contacts are capped by your plan's contact limit.
+
+After the included usage is spent, paid tools will be disabled until the next billing period or an upgrade. An upgrade will immediately add the difference between the included usage of the plans.
+
+For accounts billed through Shopify there are no top-ups, no auto top-up, no card checkout and no billing portal. Spotzee hides them and rejects them with "This organisation is billed through Shopify. Change the plan on the Shopify plan page."
+
+## When the plan is unpaid
+
+The account is unpaid when no plan has been chosen yet, after a charge is declined, after the plan is cancelled, and after the app is uninstalled from the organisation's last connected store. While it is unpaid:
+
+- Sending and sync are paused.
+- Shopify admin shows "Your Spotzee plan is unpaid" with a **Choose a plan** button.
+- The **Billing** page in Spotzee says "Your plan is unpaid, so sending and sync are paused. Choose a plan in Shopify to continue."
+- Your campaigns, templates, lists and projects are kept.
+
+To continue, select a plan on Shopify's plan page. (First, if you've uninstalled the app, install it again.)
+
+## Next steps
+
+<Columns cols={2}>
+<Card title="Install and connect" icon="link" href="/guides/shopify/connect">
+Set up or connect the account for the plan.
+</Card>
+
+<Card title="Billing and usage" icon="credit-card" href="/guides/billing-and-usage">
+Billing for accounts paying Spotzee directly.
+</Card>
+
+<Card title="Uninstall and reconnect" icon="plug-circle-xmark" href="/guides/shopify/disconnect">
+What happens to your plan and data when you uninstall.
+</Card>
+
+<Card title="Shopify overview" icon="info" href="/guides/shopify/overview">
+What the integration does, end to end.
+</Card>
+</Columns>

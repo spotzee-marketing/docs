@@ -1,0 +1,89 @@
+---
+title: "Storefront events and the Notify me block"
+sidebarTitle: "Storefront events and Notify me"
+description: "Record product views, collection views, searches and add-to-cart events from signed-in shoppers, and add a Notify me block that emails shoppers when a sold-out product is back."
+keywords: ["shopify", "storefront", "browsing events", "back in stock", "notify me", "theme editor"]
+---
+
+Spotzee adds two things to your storefront. Browsing events from signed-in shoppers arrive on their Spotzee profiles, so journeys can react to what they look at. The **Notify me** block lets shoppers sign up for an email when a sold-out product is back in stock.
+
+## Browsing events
+
+Browsing events start on their own when you link the store. You don't edit your theme.
+
+| Event | Fires when a signed-in shopper |
+|---|---|
+| `shopify_product_viewed` | Views a product |
+| `shopify_collection_viewed` | Views a collection |
+| `shopify_search_submitted` | Searches the store |
+| `shopify_added_to_cart` | Adds a product to the cart |
+
+The events will be added to the shopper's existing Spotzee profile, the same profile that was created by your customer sync.
+
+### Which shoppers are recorded
+
+Spotzee only tracks events for shoppers who are signed in to their customer account on your store. Spotzee won't track anything or create a profile if:
+
+- The shopper isn't signed in.
+- The shopper hasn't given analytics and marketing consent.
+- The shopper has no synced Spotzee profile yet.
+
+Spotzee can handle up to 3,000 browsing events per store per minute. Any more than that will be rejected until the minute is over.
+
+## The Notify me block
+
+The block will display a sign-up form on product pages if the selected variant is sold out. The shopper can enter their email address. They will receive an email when the variant is available again. If the shopper is signed in, their email address will be pre-filled.
+
+### Add the block
+
+<Steps>
+<Step title="Open the setup checklist">
+Go to **Apps** → **Spotzee** in Shopify admin. In the **Setup** section, look for **Add the Notify me block to product pages**.
+</Step>
+
+<Step title="Open the theme editor">
+Click on **Add in theme editor**. This will take you to Shopify's theme editor on your product template. It will have the block added.
+</Step>
+
+<Step title="Save">
+Click **Save** in the theme editor. The checklist item will now show **Done**.
+</Step>
+</Steps>
+
+You can reposition the block or change the **Heading**, **Button label**, **Text colour**, **Button colour** and **Button text colour** in the theme editor. The block will only show up on product templates, and only for sold-out variants.
+
+<Note>
+Until you link the store to Spotzee, the block will not display anything. In the theme editor, it will say: "Notify me appears once this store is linked to Spotzee. Open the Spotzee app in your Shopify admin to finish setup."
+</Note>
+
+### What shoppers see
+
+- The heading "Sold out. Get an email when it's back." and a **Notify me** button.
+- After signing up: "You're on the list. We'll email you when it's back in stock."
+- When too many shoppers sign up at once: "Too many sign-ups right now. Try again in a minute."
+
+If the shopper doesn't have a Spotzee profile, you'll get a new contact. The only subscription is for back-in-stock emails. New contacts will count towards your plan contact limit. Spotzee can handle up to 600 sign-ups per minute per store, and up to 10 per minute from a shopper's connection.
+
+### Send the back-in-stock email
+
+When a variant that was signed up for is back in stock, Spotzee will trigger `shopify_back_in_stock` for each shopper that signed up. Create a journey that begins with this event and sends the email. See [Journeys and segments](/guides/shopify/journeys-and-segments).
+
+## Next steps
+
+<Columns cols={2}>
+<Card title="Journeys and segments" icon="route" href="/guides/shopify/journeys-and-segments">
+Create journeys based on browsing and back-in-stock events.
+</Card>
+
+<Card title="What syncs from Shopify" icon="arrow-down" href="/guides/shopify/data-from-shopify">
+These events will be on the customer profiles.
+</Card>
+
+<Card title="Install and connect" icon="link" href="/guides/shopify/connect">
+Connect your store to get events and the block working.
+</Card>
+
+<Card title="Troubleshoot" icon="life-ring" href="/guides/shopify/troubleshoot">
+What to check if you're not getting events or sign-ups.
+</Card>
+</Columns>

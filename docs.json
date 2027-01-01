@@ -133,8 +133,10 @@
                 "pages": [
                   "guides/shopify/overview",
                   "guides/shopify/connect",
+                  "guides/shopify/billing",
                   "guides/shopify/data-from-shopify",
                   "guides/shopify/data-to-shopify",
+                  "guides/shopify/storefront",
                   "guides/shopify/sync-settings",
                   "guides/shopify/store-details",
                   "guides/shopify/sync-operations",

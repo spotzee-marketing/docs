@@ -1,6 +1,6 @@
 ---
 title: "Store details and readiness"
-description: "View Shopify store metadata, granted scopes, and the five-item readiness checklist that confirms the integration is healthy."
+description: "View Shopify store metadata, granted scopes, and the four-item readiness checklist that confirms the integration is healthy."
 keywords: ["shopify", "store-details", "readiness", "health", "scopes"]
 ---
 
@@ -30,32 +30,35 @@ Find the store card and use the card menu to pick **View details**.
 | **Country** | Where the store is registered |
 | **Created** | When the Spotzee integration was first connected |
 
-This information mirrors what Spotzee learned from the OAuth handshake plus the initial Shopify API call. It refreshes on every health check.
+This information is provided by Shopify during installation. It is updated with each health check.
 
 ## Granted scopes
 
-The drawer lists every OAuth scope Spotzee currently holds for the store. Each scope is one permission Shopify granted at install. Common scopes:
+This drawer displays all permissions (scopes) that Spotzee has for the store. Spotzee requests these 10 permissions, and no others:
 
-- `read_customers`, `write_customers`
-- `read_orders`, `write_orders`
-- `read_products`
-- `read_inventory` (for inventory-aware personalisation, when used)
+| Scope | Used for |
+|---|---|
+| `read_customers`, `write_customers` | Syncing customers and consent, and writing data back when you turn it on |
+| `read_orders`, `read_all_orders` | Syncing orders, including your full order history |
+| `read_products`, `read_inventory` | Syncing products, collections and stock, and back-in-stock alerts |
+| `read_fulfillments` | Fulfilment and shipping events |
+| `write_pixels`, `read_customer_events` | Browsing events from your storefront |
+| `read_themes` | Checking whether the Notify me block is on your product pages |
 
-If you don't see a scope you expected, the install on Shopify didn't grant it. Reconnect to re-approve and pick up the missing scope.
+If you don't see a scope, go to your app in Shopify admin and accept the permissions that Shopify displays.
 
 ## Store readiness checklist
 
-The **Store Readiness** section is the integration's health checklist. Five items, each pass or fail:
+**Store readiness** is the health check for your integration. There are 4 things to check, each pass or fail:
 
 | Check | Verifies |
 |---|---|
-| **OAuth connected** | The OAuth grant is live and Shopify recognises the app |
-| **Token valid** | The access token hasn't expired |
+| **OAuth connected** | Spotzee has live access to the store |
 | **All scopes granted** | Every scope the integration needs is approved |
-| **API responding** | A test API call to Shopify returns a successful response |
+| **API credentials valid** | A test call to Shopify succeeds |
 | **Initial sync complete** | At least one full sync has finished successfully |
 
-A healthy integration has all five items checked. Any failure flips the integration's status badge to **Error** and points you at what to fix.
+A healthy integration will have all 4 of these things checked. If any of them fail, then the status badge on your integration will change to **Error**. It will tell you what needs to be fixed.
 
 ### Last checked timestamp
 
@@ -65,11 +68,10 @@ The drawer shows when the readiness checklist last refreshed. Run a manual healt
 
 | Failed check | Likely cause | Fix |
 |---|---|---|
-| OAuth connected | App was uninstalled in Shopify, or the merchant revoked access | Reconnect from the store card |
-| Token valid | Access token expired (rare on long-lived integrations) | Reconnect |
-| All scopes granted | Scopes changed or were trimmed during a re-install | Reconnect to re-approve full scope set |
-| API responding | Shopify API outage or rate-limit hit | Wait a few minutes, then run a fresh health check |
-| Initial sync complete | Initial sync failed or was never run | Open sync settings and run the initial sync |
+| OAuth connected | Access lapsed, the store was disconnected, or the app was uninstalled | [Reconnect](/guides/shopify/disconnect#reconnect), or install the app again |
+| All scopes granted | A permission wasn't approved | Open the app in Shopify admin and approve the permissions Shopify shows |
+| API credentials valid | Shopify outage, a rate limit, or lapsed access | Wait a few minutes and run a fresh health check, then reconnect if it still fails |
+| Initial sync complete | The initial sync failed or hasn't started | Open sync settings and choose **Start initial sync** or **Re-sync** |
 
 ## Next steps
 
@@ -78,7 +80,7 @@ The drawer shows when the readiness checklist last refreshed. Run a manual healt
 Run health checks and read sync statuses.
 </Card>
 
-<Card title="Disconnect, delete, reconnect" icon="plug-circle-xmark" href="/guides/shopify/disconnect">
+<Card title="Disconnect and uninstall" icon="plug-circle-xmark" href="/guides/shopify/disconnect">
 What each action does and when to use which.
 </Card>
 
