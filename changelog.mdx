@@ -7,6 +7,17 @@ rss: true
 
 The Spotzee API uses date-based versions. Pin a version with the `Spotzee-Version` request header. See [API versioning](/guides/api-versioning) for the full pinning model.
 
+<Update id="campaign-stop-stays-stopped" label="1 January 2027" tags={["Bug fixes"]} rss={{ title: "Aborting a campaign always stops it" }}>
+  ## Bug fixes
+
+Aborting a campaign now always stops it. Before, an abort request that included a send time, or that arrived while the campaign was still loading or being rescheduled, could start the campaign again.
+
+Updating a scheduled or running campaign through the API with the send time it already has no longer reschedules it. A new send time still does.
+
+If you remove every list from a campaign while it is being rescheduled, it now ends as aborted instead of staying in loading. Select a list and schedule it again.
+
+</Update>
+
 <Update id="campaign-list-required" label="1 January 2027" tags={["Bug fixes"]} rss={{ title: "Saving a draft campaign's send time no longer launches it" }}>
   ## Bug fixes
 
