@@ -94,7 +94,7 @@ Humanisation is not required for an exact technical-token correction, metadata-o
 
 ## 5. Run the polish pass
 
-Read `/Users/rj/Desktop/GIT-REPOS/ja-k8s/AA-claude-prompts/polish-pass.md` and run it once over the qualifying prose: its critique, approval of the text, one `humanise` call, then the patch that restores the protected set. The frozen baseline is the claims source, and the patched copy must preserve its verified meaning. If the `humanise` command is unavailable, stop and report it.
+Read `/Users/rj/Desktop/GIT-REPOS/ja-k8s/AA-claude-prompts/polish-pass.md` and run it once over the qualifying prose. Its humanise step runs `/Users/rj/Desktop/GIT-REPOS/ja-k8s/AA-claude-prompts/humanise-pass.md` on the approved copy, with this workflow's protected set as its protected list. The frozen baseline is the claims source, and the checked copy must preserve its verified meaning.
 
 The protected set for this workflow is supplied SEO and long-tail keywords, technical entities, code tokens, commands, URLs, source links, numbers, units, product/protocol/provider names, schema fields, verified factual claims, frontmatter, heading hierarchy, code, tables, list structure, image markup, FAQ questions, link destinations, Australian English, and the repository's concise developer-docs voice.
 
@@ -123,7 +123,7 @@ Report:
 ```text
 Placement: <tab → group → subgroup → page>
 Disposition: <keep | move | split | merge>
-Humanisation: <skipped — exact exemption | complete — polish pass run, protected set patched | held — exact reason>
+Humanisation: <skipped — exact exemption | complete — polish pass run, every piece passed its check or fell back | held — exact reason>
 Preservation: <protected counts unchanged; claims verified>
 Status: <checks and release state>
 ```
