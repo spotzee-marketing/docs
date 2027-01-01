@@ -7,6 +7,15 @@ rss: true
 
 The Spotzee API uses date-based versions. Pin a version with the `Spotzee-Version` request header. See [API versioning](/guides/api-versioning) for the full pinning model.
 
+<Update id="campaign-removed-list-sends" label="1 January 2027" tags={["Bug fixes"]} rss={{ title: "Contacts on a list you remove from a scheduled campaign are no longer sent it" }}>
+  ## Bug fixes
+
+Changing the lists of a scheduled or running campaign through the API, with `state: "scheduled"` but no `send_at`, left the messages of the old lists waiting to go out. Contacts who are only on a list you removed, or on one you newly excluded, are now taken out of the campaign. The campaign keeps its saved send time, and contacts who already received it are not sent it again.
+
+An API request that sets `state: "scheduled"` and changes the send time, lists, subscription or timezone setting of a campaign that is already scheduled or running now checks its templates first. If a template is missing or incomplete, the request is refused and the campaign stays as it was.
+
+</Update>
+
 <Update id="shopify-app" label="1 January 2027" tags={["New features", "Improvements"]} rss={{ title: "Spotzee opens inside Shopify admin" }}>
   ## Spotzee in Shopify admin
 
