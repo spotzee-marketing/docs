@@ -80,19 +80,19 @@ Open **Journeys** and create a new journey.
 </Step>
 
 <Step title="Set the entry trigger">
-Pick **Event** as the entrance mode and select `shopify_checkout_abandoned` as the event.
+Open the **Entrance** step. Under **Trigger**, choose **Event**, then enter `shopify_checkout_abandoned` as the **Event name**.
 </Step>
 
 <Step title="Add a wait step">
-Don't email immediately. Add a `delay` step of 1-4 hours. Give the customer time to come back on their own.
+Don't email immediately. Add a **Delay** step of 1-4 hours. Give the customer time to come back on their own.
 </Step>
 
 <Step title="Send the recovery email">
-Add an `action` step pointing at an email template. Include a reminder, a link back to their cart, and product details from the checkout payload.
+Add a **Send** step and choose the email campaign to send. In the email, include a reminder, a link back to their cart, and product details from the checkout payload.
 </Step>
 
 <Step title="Add a follow-up if you want one">
-Add another wait (24 hours) and a second action with a discount or free-shipping offer.
+Add another **Delay** step (24 hours) and a second **Send** step with a discount or free-shipping offer.
 </Step>
 </Steps>
 
@@ -101,9 +101,9 @@ A common shape:
 ```text
 Entry: shopify_checkout_abandoned
   -> delay 2 hours
-  -> action: "You left something behind"
+  -> send: "You left something behind"
   -> delay 24 hours
-  -> action: "Still thinking? Here's 10% off"
+  -> send: "Still thinking? Here's 10% off"
 ```
 
 Track conversion by watching for a `shopify_order_placed` event after the recovery emails fire.
@@ -116,9 +116,9 @@ Order events power the full post-purchase lifecycle.
 
 ```text
 Entry: shopify_order_placed
-  -> action: "Thanks for your order #{{ journey.entrance.event.order_number }}"
+  -> send: "Thanks for your order #{{ journey.entrance.event.order_number }}"
   -> delay 3 days
-  -> action: "You might also like..."
+  -> send: "You might also like..."
 ```
 
 The `shopify_order_placed` event payload includes line items, totals, currency, and the shipping city, province and country. To use it in the email, see [Event-data personalisation](#event-data-personalisation).
@@ -127,7 +127,7 @@ The `shopify_order_placed` event payload includes line items, totals, currency, 
 
 ```text
 Entry: shopify_order_fulfilled
-  -> action: "Your order has been shipped!"
+  -> send: "Your order has been shipped!"
 ```
 
 For multi-shipment orders, `shopify_order_partially_fulfilled` fires when some items ship before the rest.
@@ -137,7 +137,7 @@ For multi-shipment orders, `shopify_order_partially_fulfilled` fires when some i
 ```text
 Entry: shopify_shipment_status (filtered to delivered)
   -> delay 5 days
-  -> action: "How's your purchase? Leave a review"
+  -> send: "How's your purchase? Leave a review"
 ```
 
 The `shopify_shipment_status` event fires whenever shipping status changes. Branch on the status field to send different messages for `in_transit` vs `delivered`.
@@ -147,7 +147,7 @@ The `shopify_shipment_status` event fires whenever shipping status changes. Bran
 ```text
 Entry: shopify_order_refunded
   -> delay 1 day
-  -> action: "We're sorry it didn't work out. Here's 15% off your next order"
+  -> send: "We're sorry it didn't work out. Here's 15% off your next order"
 ```
 
 ## Segment by purchase behaviour
