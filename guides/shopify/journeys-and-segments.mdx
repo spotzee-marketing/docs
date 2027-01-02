@@ -116,12 +116,12 @@ Order events power the full post-purchase lifecycle.
 
 ```text
 Entry: shopify_order_placed
-  -> action: "Thanks for your order #{{order_number}}"
+  -> action: "Thanks for your order #{{ journey.entrance.event.order_number }}"
   -> delay 3 days
   -> action: "You might also like..."
 ```
 
-The `shopify_order_placed` event payload includes line items, totals, currency, and shipping address. All of it is available as template variables in the email template.
+The `shopify_order_placed` event payload includes line items, totals, currency, and the shipping city, province and country. To use it in the email, see [Event-data personalisation](#event-data-personalisation).
 
 ### Fulfilment notification
 
@@ -208,14 +208,14 @@ Total spend: {{ user.shopify_total_spent }}.
 
 ### Event-data personalisation
 
-When a journey fires off an event, the event's payload is available too. For `shopify_order_placed`:
+Emails in a journey can use the payload of the event that started it. Open the **Entrance** step and set its **Data key** to `entrance`. The payload is then at `journey.entrance.event`. For `shopify_order_placed`:
 
 ```text
-Order #{{ event.order_number }}
-Total: {{ event.total_price }} {{ event.currency }}
+Order #{{ journey.entrance.event.order_number }}
+Total: {{ journey.entrance.event.total_price }} {{ journey.entrance.event.currency }}
 
 Items:
-{{#each event.line_items as |line_item|}}
+{{#each journey.entrance.event.line_items as |line_item|}}
   - {{ line_item.title }} x {{ line_item.quantity }}
 {{/each}}
 ```
@@ -223,9 +223,9 @@ Items:
 For `shopify_shipment_status`:
 
 ```text
-Your order #{{ event.order_number }} is now {{ event.status }}.
-{{#if event.tracking_number}}
-Track it: {{ event.tracking_urls.[0] }}
+Your order #{{ journey.entrance.event.order_number }} is now {{ journey.entrance.event.status }}.
+{{#if journey.entrance.event.tracking_urls}}
+Track it: {{ journey.entrance.event.tracking_urls.[0] }}
 {{/if}}
 ```
 

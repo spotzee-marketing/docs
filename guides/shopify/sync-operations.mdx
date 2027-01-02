@@ -62,7 +62,7 @@ See [Store details and readiness](/guides/shopify/store-details) for what each f
 
 ## Retry a failed entity
 
-When one entity (say, Orders) shows **Failed** but the rest are **Synced**, the cleanest fix is a per-entity retry.
+When one entity (say, Orders) shows **Failed** but the rest are **Synced**, choose **Retry** on the failed row. Retry runs the whole import again, the same as **Re-sync**.
 
 <Steps>
 <Step title="Open Sync settings">
@@ -70,11 +70,11 @@ Use the store card menu to pick **Sync settings**.
 </Step>
 
 <Step title="Find the failed entity">
-The entity row in the **Sync status** section shows the **Failed** state and a **Retry** action.
+The entity row in the **Sync status** section shows **Failed** and a circular arrow. Hover over the arrow to see its name, **Retry**.
 </Step>
 
 <Step title="Retry">
-Choose **Retry**. Spotzee re-attempts the sync for just that entity. Other entities keep their existing state.
+Choose **Retry**. You'll see a "Sync rerun started" confirmation. Every entity returns to **Pending** and the import starts from customers.
 </Step>
 </Steps>
 
