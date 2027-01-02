@@ -7,6 +7,13 @@ rss: true
 
 The Spotzee API uses date-based versions. Pin a version with the `Spotzee-Version` request header. See [API versioning](/guides/api-versioning) for the full pinning model.
 
+<Update id="campaign-send-time-required" label="3 January 2027" tags={["Bug fixes"]} rss={{ title: "Scheduling a campaign through the API needs a send time" }}>
+  ## Bug fixes
+
+The API now requires that you provide a send time when scheduling a blast campaign. If a request sets `state: "scheduled"` without a `send_at`, and the campaign has no saved one, the request is refused with `422 validation_failed` and the campaign stays as it was. Previously we'd allow the request but the campaign wouldn't be sent out. To send a campaign now, set `send_at` to the current time. (Sending campaigns from the app already includes a send time.)
+
+</Update>
+
 <Update id="campaign-removed-list-sends" label="2 January 2027" tags={["Bug fixes"]} rss={{ title: "Contacts on a list you remove from a scheduled campaign are no longer sent it" }}>
   ## Bug fixes
 
